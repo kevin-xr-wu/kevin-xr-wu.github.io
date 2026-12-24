@@ -1,0 +1,739 @@
+:root {
+  color-scheme: dark;
+  --ink: #1d1922;
+  --linen: #e8dab6;
+  --linen-dim: #c2ac86;
+  --red: #9c3d3c;
+  --red-light: #c56a50;
+  --gold: #d1a146;
+  --xp: 10px; /* how tall the XP bar is */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+  color: var(--linen);
+  font: 600 15px/1.4 system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  touch-action: none;
+}
+
+/* Over the canvas, but never in the way of a thumb. */
+.xp,
+.hud,
+.time,
+.minimap,
+.notice,
+.hint,
+.hurt,
+.fade,
+.stick {
+  position: fixed;
+  pointer-events: none;
+}
+
+.xp {
+  top: 0;
+  right: 0;
+  left: 0;
+  height: calc(var(--xp) + env(safe-area-inset-top));
+  border-bottom: 2px solid var(--ink);
+  background: #1f4a5c;
+}
+
+.xp-fill {
+  height: 100%;
+  background: #63c4c2;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hud {
+  top: calc(var(--xp) + 10px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  text-shadow: 0 1px 2px var(--ink);
+}
+
+.hp {
+  position: relative;
+  width: min(180px, 33vw);
+  height: 24px;
+  border: 2px solid var(--ink);
+  background: #3f1a27;
+}
+
+.hp-fill {
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+  transition: transform 0.15s;
+}
+
+.hp.low .hp-fill {
+  background: var(--red-light);
+}
+
+.hp-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.time {
+  top: calc(var(--xp) + 10px + env(safe-area-inset-top));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-shadow: 0 1px 2px var(--ink);
+  transform: translateX(-50%);
+}
+
+.clock {
+  padding: 2px 10px;
+  background: rgb(29 25 34 / 0.85);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.clock.late {
+  background: var(--red);
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0% {
+    transform: scale(1.25);
+  }
+  30% {
+    transform: none;
+  }
+}
+
+.gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f2dc8c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The first of the two coins in the picture. */
+.coin {
+  width: 16px;
+  height: 16px;
+  background: url('assets/coins.png');
+  image-rendering: pixelated;
+}
+
+.nodes header .coin,
+.end .coin {
+  width: 32px;
+  height: 32px;
+  margin: -6px -2px -6px 0;
+  background-size: 64px 32px;
+}
+
+/* Big enough to read on a phone, small enough to leave the fight in view. */
+.minimap {
+  --size: max(96px, min(27vw, 30vh, 168px));
+  top: calc(var(--xp) + 10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid var(--ink);
+  background: rgb(29 25 34 / 0.85);
+}
+
+.notice {
+  top: 24%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  background: rgb(29 25 34 / 0.85);
+  opacity: 0;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.notice strong {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.notice span:empty {
+  display: none;
+}
+
+.fade {
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+}
+
+.speed {
+  margin: 0;
+  padding: 8px 10px;
+  background: rgb(29 25 34 / 0.85);
+  font: 500 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.hint {
+  bottom: calc(15% + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.hint p {
+  margin: 0;
+  padding: 8px 14px;
+  background: rgb(29 25 34 / 0.85);
+}
+
+.hint button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--linen-dim);
+  background: rgb(29 25 34 / 0.85);
+  color: var(--linen-dim);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.hint button:focus-visible {
+  outline: 3px solid var(--linen);
+  outline-offset: 3px;
+}
+
+.hurt {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(farthest-side, transparent 45%, rgb(156 61 60 / 0.75));
+}
+
+.stick,
+.thumb {
+  border-radius: 50%;
+}
+
+.stick {
+  top: calc(-1 * var(--radius));
+  left: calc(-1 * var(--radius));
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: 2px solid rgb(232 218 182 / 0.35);
+  background: rgb(29 25 34 / 0.25);
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  background: rgb(232 218 182 / 0.5);
+}
+
+.perks {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: rgb(29 25 34 / 0.85);
+  text-align: center;
+  outline: none;
+}
+
+.perks h1,
+.perks p {
+  margin: 0;
+}
+
+.perks h1 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.perks p {
+  color: var(--linen);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 12px;
+  width: min(760px, 100%);
+}
+
+.cards button {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 16px;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  color: var(--linen);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.cards button.weapon {
+  border-color: #d1a146;
+}
+
+.cards button:hover {
+  background: #343d5c;
+}
+
+.cards button:focus-visible {
+  outline: 3px solid var(--linen);
+  outline-offset: 3px;
+}
+
+.perk-name {
+  font-size: 19px;
+  line-height: 1.25;
+}
+
+.perk-level {
+  color: var(--linen-dim);
+  font-size: 14px;
+}
+
+.weapon .perk-level {
+  color: #d1a146;
+}
+
+.perk-text {
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.cards kbd {
+  justify-self: start;
+  align-self: end;
+  min-width: 28px;
+  margin-top: 8px;
+  border: 1px solid var(--linen-dim);
+  color: var(--linen-dim);
+  font: inherit;
+  text-align: center;
+}
+
+.end {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  background: rgb(29 25 34 / 0.8);
+  text-align: center;
+}
+
+.end h1,
+.end dl,
+.end dd {
+  margin: 0;
+}
+
+.end h1 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.end dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 24px;
+  width: min(340px, 100%);
+  text-align: left;
+}
+
+.end dt {
+  color: var(--linen-dim);
+}
+
+.end dd {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.end .total {
+  align-items: center;
+  padding-top: 8px;
+  font-size: 20px;
+}
+
+.end dt.total {
+  color: var(--linen);
+}
+
+.end dd.total {
+  gap: 6px;
+}
+
+.best::after {
+  content: 'Best yet';
+  margin-left: 8px;
+  padding: 1px 6px;
+  border: 1px solid var(--gold);
+  color: #f2dc8c;
+  font-size: 12px;
+}
+
+.ways-on {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.ways-on button {
+  min-width: 138px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px solid var(--red);
+  background: var(--red);
+  color: var(--linen);
+  font: inherit;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.ways-on button.quiet {
+  border-color: var(--linen-dim);
+  background: var(--ink);
+}
+
+.ways-on button.buy {
+  border-color: #f2dc8c;
+  background: var(--ink);
+}
+
+.ways-on button:hover {
+  background: #ab4846;
+}
+
+.ways-on button:is(.quiet, .buy):hover {
+  background: #343d5c;
+}
+
+.ways-on button:focus-visible {
+  outline: 3px solid var(--linen);
+  outline-offset: 3px;
+}
+
+.nodes {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--ink);
+}
+
+.nodes h1,
+.nodes h2,
+.nodes p {
+  margin: 0;
+}
+
+.nodes header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 12px
+    calc(16px + env(safe-area-inset-left));
+}
+
+.nodes h1,
+.nodes header .gold {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.tree {
+  display: grid;
+  overflow: auto;
+  border-block: 2px solid #343d5c;
+  background: #22243a;
+  cursor: grab;
+  scrollbar-width: none;
+  touch-action: none;
+}
+
+.tree.dragging {
+  cursor: grabbing;
+}
+
+.tree-field {
+  position: relative;
+  margin: auto;
+}
+
+.tree-field svg {
+  position: absolute;
+  inset: 0;
+}
+
+/* A dashed line is a way you haven't opened yet. */
+.tree-field line {
+  stroke: #51618a;
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+.tree-field line.open {
+  stroke: var(--linen-dim);
+  stroke-width: 4;
+  stroke-dasharray: none;
+}
+
+.node {
+  --tint: #505a69;
+  position: absolute;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  width: 92px;
+  height: 80px;
+  margin: -40px 0 0 -46px;
+  padding: 4px;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  color: var(--linen);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.node[data-branch='fight'] {
+  --tint: #6d2632;
+}
+
+.node[data-branch='explore'] {
+  --tint: #2f4033;
+}
+
+.node[data-branch='gold'] {
+  --tint: #5e3b28;
+}
+
+.node.owned {
+  background: var(--tint);
+}
+
+.pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pips i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--linen-dim);
+}
+
+.pips i.on {
+  background: var(--linen);
+}
+
+.node-status {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Only what still has a price gets a coin. */
+.node[data-state='ready'] .node-status::before,
+.node[data-state='dear'] .node-status::before {
+  width: 16px;
+  height: 16px;
+  background: url('assets/coins.png');
+  content: '';
+  image-rendering: pixelated;
+}
+
+.node[data-state='ready'] {
+  border: 4px solid #f2dc8c;
+}
+
+.node[data-state='ready']::after,
+.node[data-state='full']::after {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--ink);
+  background: #f2dc8c;
+  color: var(--ink);
+  content: '+';
+  font-size: 18px;
+  line-height: 19px;
+}
+
+.node[data-state='full']::after {
+  background: var(--linen-dim);
+  content: '✓';
+  font-size: 14px;
+}
+
+.node[data-state='dear'] .node-status {
+  color: var(--linen-dim);
+}
+
+.node[data-state='locked'] {
+  border: 2px dashed #51618a;
+  background: #22243a;
+  color: #a5afc6;
+}
+
+.node[aria-pressed='true'] {
+  outline: 3px solid var(--linen);
+  outline-offset: 4px;
+}
+
+.node:focus-visible {
+  outline: 3px dashed var(--linen);
+  outline-offset: 4px;
+}
+
+.nodes footer {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 14px calc(16px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom))
+    calc(16px + env(safe-area-inset-left));
+  text-align: center;
+}
+
+/* Room for the longest text, so the tree doesn't jump when you tap around. */
+.about {
+  min-height: 92px;
+}
+
+.about h2 {
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+.about small {
+  color: var(--linen-dim);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.about p {
+  font-weight: 500;
+}
+
+.nodes .why {
+  color: var(--linen-dim);
+}
+
+.buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.buy:not(.priced) .coin {
+  display: none;
+}
+
+.ways-on .buy:disabled {
+  border: 2px dashed #51618a;
+  background: none;
+  color: #a5afc6;
+  cursor: default;
+}
+
+/* With room to spare, the text goes beside the buttons and the tree gets the height. */
+@media (min-width: 720px) {
+  .nodes footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    text-align: left;
+  }
+
+  .nodes footer .about {
+    min-height: 78px;
+    justify-self: start;
+  }
+
+  #no-save {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clock.late {
+    animation: none;
+  }
+}
+
+/* Say how to move with what's at hand. */
+.with-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .with-keys {
+    display: none;
+  }
+
+  .with-touch {
+    display: inline;
+  }
+}

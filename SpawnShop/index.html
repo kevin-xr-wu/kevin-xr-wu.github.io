@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="versions/396aaa43/" />
+    <title>SpawnShop</title>
+    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. You search a forest, a desert and a mountain for the ladder down while a five-minute clock runs out, and your weapons go off by themselves. Each level up lets you pick one of three perks: new weapons such as lightning or a ring of fire, or better stats. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪜</text></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <canvas id="game"></canvas>
+    <div id="hurt" class="hurt"></div>
+
+    <div class="xp"><div id="xp-fill" class="xp-fill"></div></div>
+    <div class="hud">
+      <div id="hp" class="hp">
+        <div id="hp-fill" class="hp-fill"></div>
+        <span id="hp-text" class="hp-text"></span>
+      </div>
+      <span id="level"></span>
+      <span id="kills"></span>
+      <span class="gold"><i class="coin"></i><span id="gold"></span></span>
+      <pre id="speed" class="speed" hidden></pre>
+    </div>
+
+    <div class="time">
+      <span id="clock" class="clock"></span>
+      <span id="floor"></span>
+    </div>
+    <canvas id="minimap" class="minimap"></canvas>
+
+    <div id="notice" class="notice" role="status">
+      <strong id="notice-title"></strong>
+      <span id="notice-detail"></span>
+    </div>
+
+    <div id="hint" class="hint" hidden>
+      <p>Find the ladder before time runs out</p>
+      <p><span class="with-keys">Move with WASD or the arrow keys</span><span class="with-touch">Drag anywhere to move</span></p>
+      <button id="speed-test" type="button">Speed test: 300 monsters</button>
+    </div>
+    <div id="stick" class="stick" hidden><div id="thumb" class="thumb"></div></div>
+
+    <div id="fade" class="fade"></div>
+
+    <section id="perks" class="perks" role="dialog" aria-labelledby="perks-title" tabindex="-1" hidden>
+      <h1 id="perks-title"></h1>
+      <p>Pick one. It lasts until the run ends.</p>
+      <div class="cards">
+        <button type="button">
+          <span class="perk-name"></span>
+          <span class="perk-level"></span>
+          <span class="perk-text"></span>
+          <kbd class="with-keys">1</kbd>
+        </button>
+        <button type="button">
+          <span class="perk-name"></span>
+          <span class="perk-level"></span>
+          <span class="perk-text"></span>
+          <kbd class="with-keys">2</kbd>
+        </button>
+        <button type="button">
+          <span class="perk-name"></span>
+          <span class="perk-level"></span>
+          <span class="perk-text"></span>
+          <kbd class="with-keys">3</kbd>
+        </button>
+      </div>
+    </section>
+
+    <section id="end" class="end" aria-labelledby="end-title" hidden>
+      <h1 id="end-title"></h1>
+      <dl>
+        <dt>Reached</dt><dd id="end-floor"></dd>
+        <dt>Time</dt><dd id="end-time"></dd>
+        <dt>Level</dt><dd id="end-level"></dd>
+        <dt>Defeated</dt><dd id="end-kills"></dd>
+        <dt>Coins picked up</dt><dd id="end-coins"></dd>
+        <dt>For how deep you got</dt><dd id="end-reached"></dd>
+        <dt class="total">Gold earned</dt><dd class="total gold"><i class="coin"></i><span id="end-gold"></span></dd>
+      </dl>
+      <div class="ways-on">
+        <button id="to-nodes" type="button">Spend gold</button>
+        <button id="again" class="quiet" type="button">Try again</button>
+      </div>
+    </section>
+
+    <section id="nodes" class="nodes" aria-labelledby="nodes-title" hidden>
+      <header>
+        <h1 id="nodes-title">Nodes</h1>
+        <span class="gold"><i class="coin"></i><span id="nodes-gold"></span></span>
+      </header>
+      <div id="tree" class="tree">
+        <div id="tree-field" class="tree-field"><svg aria-hidden="true"></svg></div>
+      </div>
+      <footer>
+        <div class="about" role="status">
+          <h2><span id="node-name"></span> <small id="node-rank"></small></h2>
+          <p id="node-text"></p>
+          <p id="node-why" class="why"></p>
+        </div>
+        <div class="ways-on">
+          <button id="buy" class="buy" type="button"><span id="buy-text"></span><i class="coin"></i><span id="buy-cost"></span></button>
+          <button id="start-run" type="button">Start a run</button>
+        </div>
+        <p id="no-save" class="why" hidden>This browser won't keep your progress after you close the page.</p>
+      </footer>
+    </section>
+  </body>
+</html>
