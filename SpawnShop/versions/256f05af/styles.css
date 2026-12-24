@@ -165,7 +165,7 @@ body {
 
 /* Big enough to read on a phone, small enough to leave the fight in view. */
 .minimap {
-  --size: max(96px, min(27vw, 30vh, 168px));
+  --size: max(112px, min(30vw, 34vh, 204px));
   top: calc(var(--xp) + 10px + env(safe-area-inset-top));
   right: calc(12px + env(safe-area-inset-right));
   width: var(--size);
@@ -562,6 +562,10 @@ body {
 
 .node[data-branch='explore'] {
   --tint: #2f4033;
+}
+
+.node[data-branch='time'] {
+  --tint: #343d5c;
 }
 
 .node[data-branch='gold'] {

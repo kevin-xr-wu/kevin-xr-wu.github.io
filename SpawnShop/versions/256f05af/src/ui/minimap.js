@@ -1,8 +1,12 @@
-// The map in the corner. What you haven't seen stays dark, and the ladder and
-// chests show up once you've seen them.
+// The map in the corner. What you've never seen stays dark, and what you only know
+// from earlier runs is dimmer. The ladder never moves, so once you've seen it, it's
+// marked in every run. The chests do move, so you have to find them again.
 
 import { LOOKS } from '../render/looks.js';
 import { PALETTE as P } from '../render/palette.js';
+import { REMEMBERED } from '../sim/explore.js';
+
+const DIM = 0.45;
 
 export function createMinimap() {
   const canvas = document.querySelector('#minimap');
@@ -11,21 +15,22 @@ export function createMinimap() {
   const tiles = document.createElement('canvas');
   let drawn = '';
   let shownMap = null;
-  let known = null; // squares already painted
+  let painted = null; // what each square was when it was painted
 
   function paintTiles(run) {
     const { map, seen } = run;
     const paint = tiles.getContext('2d');
-    if (shownMap !== map || known?.seen !== seen) {
+    if (shownMap !== map || painted?.seen !== seen) {
       shownMap = map;
-      known = { seen, tiles: new Uint8Array(seen.tiles.length) };
+      painted = { seen, tiles: new Uint8Array(seen.tiles.length) };
       tiles.width = map.cols;
       tiles.height = map.rows;
     }
     const colors = LOOKS[run.floor.look].minimap;
-    seen.tiles.forEach((visible, tile) => {
-      if (!visible || known.tiles[tile]) return;
-      known.tiles[tile] = 1;
+    seen.tiles.forEach((now, tile) => {
+      if (now === painted.tiles[tile]) return;
+      painted.tiles[tile] = now;
+      paint.globalAlpha = now === REMEMBERED ? DIM : 1;
       paint.fillStyle = colors[map.ground[tile]];
       paint.fillRect(tile % map.cols, Math.floor(tile / map.cols), 1, 1);
     });
@@ -37,22 +42,21 @@ export function createMinimap() {
     const width = Math.round(canvas.clientWidth * ratio);
     const height = Math.round(canvas.clientHeight * ratio);
     const state = [run.depth, seen.changes, seen.at, width, height].join();
-    if (state === drawn && known?.seen === seen) return;
+    if (state === drawn && painted?.seen === seen) return;
     drawn = state;
     paintTiles(run);
 
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     ctx.clearRect(0, 0, width, height);
-    ctx.imageSmoothingEnabled = false;
     const zoom = Math.min(width / map.cols, height / map.rows);
+    ctx.imageSmoothingEnabled = zoom < 1;
     const left = (width - map.cols * zoom) / 2;
     const top = (height - map.rows * zoom) / 2;
     ctx.drawImage(tiles, left, top, map.cols * zoom, map.rows * zoom);
 
     const at = ({ x, y }) => [left + (x / map.width) * map.cols * zoom, top + (y / map.height) * map.rows * zoom];
     for (const chest of run.chests) if (chest.found && !chest.open) drawChest(...at(chest), ratio);
-    if (run.hint && !run.ladder.found) drawHint(...at(run.hint), (run.hint.radius / map.width) * map.cols * zoom, ratio);
     if (run.ladder?.found) drawLadder(...at(run.ladder), ratio);
     drawPlayer(...at(player), ratio);
   };
@@ -71,19 +75,6 @@ export function createMinimap() {
     box(P.outline[0], x - 6 * u, y - 7 * u, 12 * u, 14 * u);
     for (const side of [-4, 2]) box(P.linen[3], x + side * u, y - 6 * u, 2 * u, 12 * u);
     for (const rung of [-4, -0.5, 3]) box(P.linen[3], x - 4 * u, y + rung * u, 8 * u, 1.5 * u);
-  }
-
-  // "Somewhere in here."
-  function drawHint(x, y, radius, u) {
-    ctx.setLineDash([4 * u, 3 * u]);
-    for (const [width, color] of [[4, P.outline[0]], [2, P.linen[3]]]) {
-      ctx.lineWidth = width * u;
-      ctx.strokeStyle = color;
-      ctx.beginPath();
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.setLineDash([]);
   }
 
   function drawPlayer(x, y, u) {

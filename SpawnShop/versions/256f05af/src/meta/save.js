@@ -1,6 +1,7 @@
-// What stays between runs. A save holds only ids and numbers, so the game can
-// change around it.
+// What stays between runs. A save holds only ids, numbers and which squares you've
+// seen, so the game can change around it.
 
+import { FLOORS } from '../data/floors.js';
 import { NODES } from '../data/nodes.js';
 import { spentOn } from './nodes.js';
 
@@ -8,7 +9,7 @@ const VERSION = 1; // for telling old saves apart, once there are any
 const BESTS = ['gold', 'depth', 'level', 'kills'];
 
 export function newSave() {
-  return { runs: 0, earned: 0, nodes: {}, best: Object.fromEntries(BESTS.map((name) => [name, 0])) };
+  return { runs: 0, earned: 0, nodes: {}, known: {}, best: Object.fromEntries(BESTS.map((name) => [name, 0])) };
 }
 
 export function writeSave(save) {
@@ -30,6 +31,10 @@ export function readSave(text) {
   for (const [id, { costs }] of Object.entries(NODES)) {
     const rank = Math.min(wholeNumber(found?.nodes?.[id]), costs.length);
     if (rank > 0) save.nodes[id] = rank;
+  }
+  for (const { name } of FLOORS) {
+    const { map, seen } = found?.known?.[name] ?? {};
+    if (typeof map === 'string' && typeof seen === 'string') save.known[name] = { map, seen };
   }
   // Never in debt, even if a node you own has become dearer.
   save.earned = Math.max(wholeNumber(found?.earned), spentOn(save.nodes));

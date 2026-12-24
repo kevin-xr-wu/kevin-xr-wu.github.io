@@ -4,20 +4,23 @@
 import { LADDER } from '../data/run.js';
 import { createPaths, updatePaths, walkFrom } from './paths.js';
 import { createCrowd, fileCrowd } from './crowd.js';
-import { createSeen, lookFrom } from './explore.js';
+import { createSeen, knows, lookFrom } from './explore.js';
 
-// Picks a start, a ladder far enough from it, and the chests.
+// The ladder is in the same place every run. The start and the chests aren't, but
+// you never start near the ladder.
 export function pickSpots(map, floor, rng, moreChests = 0) {
-  const start = pick(map.starts, rng);
-  const paths = createPaths(map);
-  updatePaths(paths, map, start.x, start.y);
-  const walk = (spot) => walkFrom(paths, map, spot.x, spot.y);
-  const far = map.ladders.filter((spot) => walk(spot) >= floor.farApart);
+  const ladder = map.ladders[floor.ladder] ?? null;
   return {
-    start,
-    ladder: map.ladders.length === 0 ? null : pick(far, rng),
+    ladder,
+    start: pick(ladder ? startsFarFrom(ladder, map, floor.farApart) : map.starts, rng),
     chests: shuffle(map.chests, rng).slice(0, floor.chests + moreChests),
   };
+}
+
+function startsFarFrom(ladder, map, farApart) {
+  const paths = createPaths(map);
+  updatePaths(paths, map, ladder.x, ladder.y);
+  return map.starts.filter(({ x, y }) => walkFrom(paths, map, x, y) >= farApart);
 }
 
 function pick(list, rng) {
@@ -34,23 +37,13 @@ function shuffle(list, rng) {
   return shuffled;
 }
 
-// A circle that has the ladder in it, but not in the middle. Null without the node
-// that shows it.
-function circleAround({ stats, rng }, map, ladder) {
-  const share = LADDER.hints[Math.min(stats.hint, LADDER.hints.length) - 1];
-  if (!share) return null;
-  const radius = map.width * share;
-  const angle = rng() * Math.PI * 2;
-  const off = rng() * radius * 0.7;
-  return { x: ladder.x + Math.cos(angle) * off, y: ladder.y + Math.sin(angle) * off, radius };
-}
-
 // HP, weapons, XP, gold, kills and the clock stay with the run. The rest starts
 // again.
 export function enterFloor(run, depth) {
   const floor = run.floors[depth];
   const { map } = floor;
   const { start, ladder, chests } = pickSpots(map, floor, run.rng, run.stats.chests);
+  const seen = createSeen(map, run.known[floor.name]);
   const { player } = run;
   player.x = player.fromX = start.x;
   player.y = player.fromY = start.y;
@@ -59,10 +52,9 @@ export function enterFloor(run, depth) {
     floor,
     map,
     arrivedAt: run.time,
-    ladder: ladder && { ...ladder, held: 0, found: false },
-    hint: ladder && circleAround(run, map, ladder),
-    chests: chests.map((spot) => ({ ...spot, open: false, found: false })),
-    seen: createSeen(map),
+    ladder: ladder && { ...ladder, held: 0, found: knows(map, seen, ladder) },
+    chests: chests.map((spot, i) => ({ ...spot, open: false, found: i < run.stats.marked })),
+    seen,
     monsters: [],
     projectiles: [],
     pickups: [],
@@ -71,6 +63,7 @@ export function enterFloor(run, depth) {
     pathsWait: 0,
     crowd: createCrowd(map),
   });
+  run.known[floor.name] = seen.tiles;
   updatePaths(run.paths, map, player.x, player.y);
   fileCrowd(run.crowd, run.monsters);
   lookFrom(run);

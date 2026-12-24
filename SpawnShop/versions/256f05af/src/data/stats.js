@@ -14,10 +14,10 @@ export const STATS = {
   picks: 0, // perks to pick before the run starts
   revives: 0, // how often you get back up in one run
 
-  time: 300, // seconds for the whole run, across all three floors
-  speed: 82, // crosses a 128-square floor in about 25 seconds
-  sight: 240, // how far around you the minimap fills in. About as far as a laptop shows
-  hint: 0, // the minimap circles the part of the floor with the ladder: see LADDER.hints
+  time: 60, // seconds for the whole run, across all three floors. Nodes make it five minutes
+  speed: 82, // crosses the forest in about 31 seconds
+  sight: 320, // how far around you the minimap fills in. A little further than a laptop shows
+  marked: 0, // chests that are on the minimap from the start
   chests: 0, // more on every floor
   heal: 35, // HP from a chest
 

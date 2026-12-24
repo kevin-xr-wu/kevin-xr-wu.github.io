@@ -7,10 +7,23 @@ import { scatterGems } from './pickups.js';
 
 const AROUND_MARK = 48; // so a chest or ladder is never marked in the middle of nowhere
 
-// Which squares you've seen. `changes` goes up whenever there's something new,
-// so the minimap knows when to redraw.
-export function createSeen(map) {
-  return { tiles: new Uint8Array(map.cols * map.rows), at: -1, changes: 0 };
+// What `seen.tiles` says about each square. Zero is one you've never seen.
+export const SEEN = 1; // in this run
+export const REMEMBERED = 2; // only in an earlier one
+
+// `known` has the squares you saw in earlier runs, if there are any. `changes` goes
+// up whenever there's something new, so the minimap knows when to redraw.
+export function createSeen(map, known) {
+  const tiles = new Uint8Array(map.cols * map.rows);
+  known?.forEach((seen, tile) => {
+    if (seen) tiles[tile] = REMEMBERED;
+  });
+  return { tiles, at: -1, changes: 0 };
+}
+
+// True if you've seen this spot, in this run or an earlier one.
+export function knows(map, seen, { x, y }) {
+  return seen.tiles[tileIndex(map, x, y)] > 0;
 }
 
 export function lookAround(run, view) {
@@ -48,9 +61,9 @@ function reveal(map, seen, x, y, radius) {
   for (let ty = top; ty <= bottom; ty++) {
     for (let tx = left; tx <= right; tx++) {
       const tile = ty * map.cols + tx;
-      if (seen.tiles[tile]) continue;
+      if (seen.tiles[tile] === SEEN) continue;
       if (Math.hypot((tx + 0.5) * TILE - x, (ty + 0.5) * TILE - y) > radius) continue;
-      seen.tiles[tile] = 1;
+      seen.tiles[tile] = SEEN;
       anything = true;
     }
   }

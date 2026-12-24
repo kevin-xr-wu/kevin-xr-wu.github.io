@@ -1,9 +1,21 @@
+// How much harder and richer each floor is than the one above it. It multiplies
+// again on every floor, so the third one is this much squared.
+export const DEEPER = {
+  hp: 2.5, // of the monsters
+  damage: 1.5, // that they do
+  xp: 3, // from monsters and chests
+  gold: 3, // in a coin, and for getting there
+};
+
+const strengthAt = (depth) => Object.fromEntries(Object.entries(DEEPER).map(([what, times]) => [what, times ** depth]));
+
 // The three floors, from the top down. `map` is a file in src/maps/, and `look`
 // is a set of colours in src/render/looks.js.
 //
-// `farApart` is the shortest walk allowed between the start and the ladder, in
-// squares. `strength` multiplies what the monsters here have and give, and what
-// a coin is worth.
+// `ladder` says which of the map's ladder spots (L) is used, counting from zero at
+// the top left. It's the same one every run. `farApart` is the shortest walk allowed
+// between the start and the ladder, in squares. `strength` multiplies what the
+// monsters here have and give, and what a coin is worth.
 //
 // `spawns` says who arrives and when:
 //   perSecond  how many a second, at 0, 1, 2... minutes into the run. It slides
@@ -18,9 +30,10 @@ export const FLOORS = [
     name: 'Forest',
     map: 'forest',
     look: 'forest',
-    farApart: 75,
-    chests: 6,
-    strength: { hp: 1, damage: 1, xp: 1, gold: 1 },
+    ladder: 4,
+    farApart: 70,
+    chests: 9,
+    strength: strengthAt(0),
     spawns: {
       firstAfter: 1,
       perSecond: [0.7, 1.1, 1.6, 2.3, 3.5, 6],
@@ -37,9 +50,10 @@ export const FLOORS = [
     name: 'Desert',
     map: 'desert',
     look: 'desert',
-    farApart: 35,
-    chests: 3,
-    strength: { hp: 1.3, damage: 1.1, xp: 2.5, gold: 2 },
+    ladder: 1,
+    farApart: 50,
+    chests: 6,
+    strength: strengthAt(1),
     spawns: {
       firstAfter: 2,
       perSecond: [0.8, 1.3, 2, 3, 4.5, 7],
@@ -56,9 +70,10 @@ export const FLOORS = [
     name: 'Mountain',
     map: 'mountain',
     look: 'mountain',
-    farApart: 0, // no ladder
-    chests: 2,
-    strength: { hp: 1.6, damage: 1.25, xp: 5, gold: 3 },
+    ladder: null, // the last floor
+    farApart: 0,
+    chests: 4,
+    strength: strengthAt(2),
     spawns: {
       firstAfter: 2,
       perSecond: [0.8, 1.3, 2, 3.2, 5.5, 9],
@@ -78,8 +93,9 @@ export const TRAINING = {
   name: 'Training room',
   map: 'training',
   look: 'mountain',
+  ladder: 0,
   farApart: 0,
   chests: 0,
-  strength: { hp: 1, damage: 1, xp: 1, gold: 1 },
+  strength: strengthAt(0),
   spawns: { firstAfter: 1, perSecond: [0.7, 1.5], kinds: [{ kind: 'goblin', share: 1 }], elites: null, most: 120 },
 };

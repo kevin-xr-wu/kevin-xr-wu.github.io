@@ -21,6 +21,6 @@ export function chestGold(run, { x, y }) {
 // What the run has earned so far: the coins, and the pay for how deep you got.
 export function goldEarned(run) {
   const coins = Math.floor(run.gold);
-  const reached = Math.round((GOLD.reached[run.depth] ?? 0) * run.stats.purse);
+  const reached = Math.round(GOLD.reached * run.floor.strength.gold * run.stats.purse);
   return { coins, reached, total: coins + reached };
 }

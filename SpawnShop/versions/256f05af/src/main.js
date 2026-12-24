@@ -10,6 +10,7 @@ import { choosePerk, describePerk } from './sim/perks.js';
 import { goldEarned } from './sim/gold.js';
 import { fillRun } from './sim/stress.js';
 import { upgradesFrom } from './meta/nodes.js';
+import { knownFloors, rememberFloors } from './meta/known.js';
 import { bankRun } from './meta/save.js';
 import { createStore } from './storage.js';
 import { loadArt } from './render/art.js';
@@ -56,8 +57,9 @@ function resize() {
 }
 
 function newRun() {
-  const upgrades = stress ? [] : upgradesFrom(store.load());
-  run = createRun(stress ? [training] : floors, createRng(Date.now()), upgrades);
+  const rng = createRng(Date.now());
+  const save = store.load();
+  run = stress ? createRun([training], rng) : createRun(floors, rng, upgradesFrom(save), knownFloors(save, floors));
   if (stress) run.limit = Infinity;
   warned = false;
   perkScreen.hide();
@@ -103,7 +105,7 @@ function keepRun() {
   if (stress) return;
   const { level, depth, kills } = run;
   const banked = bankRun(store.load(), { gold: goldEarned(run).total, depth, level, kills });
-  store.keep(banked.save);
+  store.keep(rememberFloors(banked.save, run));
   beaten = banked.beaten;
 }
 

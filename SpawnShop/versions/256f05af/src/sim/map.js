@@ -21,6 +21,7 @@ export function parseMap(text) {
   const cols = lines[0].length;
   const rows = lines.length;
   const map = {
+    id: fingerprint(lines.join('\n')),
     cols,
     rows,
     width: cols * TILE,
@@ -50,6 +51,13 @@ export function parseMap(text) {
   });
   if (map.starts.length === 0) throw new Error('Map has no start (S)');
   return map;
+}
+
+// A short code that changes whenever the map does.
+function fingerprint(text) {
+  let code = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) code = Math.imul(code ^ text.charCodeAt(i), 0x01000193);
+  return (code >>> 0).toString(36);
 }
 
 export function tileCentre(tx, ty) {

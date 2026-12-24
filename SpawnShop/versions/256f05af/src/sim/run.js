@@ -23,8 +23,9 @@ const PATHS_FAR = 70; // squares walked. Monsters farther off than this don't ma
 const TOUCH = 1.5; // how close counts as touching
 
 // `floors` are entries from data/floors.js, each with its map read in. `upgrades`
-// are the stat changes from the nodes you own.
-export function createRun(floors, rng, upgrades = []) {
+// are the stat changes from the nodes you own. `known` has the squares you saw in
+// earlier runs, by the floor's name.
+export function createRun(floors, rng, upgrades = [], known = {}) {
   const { time: limit, firstLevel, picks } = workOut(STATS, upgrades);
   const run = {
     floors,
@@ -36,6 +37,7 @@ export function createRun(floors, rng, upgrades = []) {
     level: 1,
     xp: 0, // since the last level
     gold: 0, // from coins. sim/gold.js works out what the run earns in the end
+    known: { ...known }, // and what you see in this run, once you've been there
     upgrades,
     perks: { [PLAYER.weapon]: firstLevel }, // how often each has been picked
     picks, // level ups you haven't picked a perk for yet

@@ -8,8 +8,8 @@ export const GOLD = {
   gap: 3.5,
   elite: 5, // coins, whenever you beat one
   chest: 6, // coins
-  // Paid when the run ends, for the deepest floor you reached. The first of these
-  // makes sure that even the worst run pays for something.
-  reached: [10, 30, 80],
-  large: 12, // gold in one coin from which it's drawn as a pile
+  // Paid when the run ends, times the `gold` of the deepest floor you reached. In
+  // the forest it makes sure that even the worst run pays for something.
+  reached: 10,
+  large: 40, // gold in one coin from which it's drawn as a pile
 };
