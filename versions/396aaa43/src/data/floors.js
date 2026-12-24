@@ -1,0 +1,85 @@
+// The three floors, from the top down. `map` is a file in src/maps/, and `look`
+// is a set of colours in src/render/looks.js.
+//
+// `farApart` is the shortest walk allowed between the start and the ladder, in
+// squares. `strength` multiplies what the monsters here have and give, and what
+// a coin is worth.
+//
+// `spawns` says who arrives and when:
+//   perSecond  how many a second, at 0, 1, 2... minutes into the run. It slides
+//              from one to the next, and stays at the last one after that
+//   kinds      which ones, by share. `from` is how many seconds into the run a
+//              kind first shows up
+//   elites     the first one, in seconds into the run, and how long between them
+//   most       never more than this many at once
+
+export const FLOORS = [
+  {
+    name: 'Forest',
+    map: 'forest',
+    look: 'forest',
+    farApart: 75,
+    chests: 6,
+    strength: { hp: 1, damage: 1, xp: 1, gold: 1 },
+    spawns: {
+      firstAfter: 1,
+      perSecond: [0.7, 1.1, 1.6, 2.3, 3.5, 6],
+      kinds: [
+        { kind: 'goblin', share: 6 },
+        { kind: 'wolf', share: 2, from: 40 },
+        { kind: 'myconid', share: 1, from: 80 },
+      ],
+      elites: { first: 75, every: 50 },
+      most: 150,
+    },
+  },
+  {
+    name: 'Desert',
+    map: 'desert',
+    look: 'desert',
+    farApart: 35,
+    chests: 3,
+    strength: { hp: 1.3, damage: 1.1, xp: 2.5, gold: 2 },
+    spawns: {
+      firstAfter: 2,
+      perSecond: [0.8, 1.3, 2, 3, 4.5, 7],
+      kinds: [
+        { kind: 'cobra', share: 3 },
+        { kind: 'scorpion', share: 5 },
+        { kind: 'mummy', share: 1, from: 60 },
+      ],
+      elites: { first: 60, every: 40 },
+      most: 180,
+    },
+  },
+  {
+    name: 'Mountain',
+    map: 'mountain',
+    look: 'mountain',
+    farApart: 0, // no ladder
+    chests: 2,
+    strength: { hp: 1.6, damage: 1.25, xp: 5, gold: 3 },
+    spawns: {
+      firstAfter: 2,
+      perSecond: [0.8, 1.3, 2, 3.2, 5.5, 9],
+      kinds: [
+        { kind: 'goat', share: 4 },
+        { kind: 'bat', share: 2 },
+        { kind: 'golem', share: 2 },
+      ],
+      elites: { first: 45, every: 30 },
+      most: 200,
+    },
+  },
+];
+
+// Where the speed test runs.
+export const TRAINING = {
+  name: 'Training room',
+  map: 'training',
+  look: 'mountain',
+  farApart: 0,
+  chests: 0,
+  strength: { hp: 1, damage: 1, xp: 1, gold: 1 },
+  spawns: { firstAfter: 1, perSecond: [0.7, 1.5], kinds: [{ kind: 'goblin', share: 1 }], elites: null, most: 120 },
+};
