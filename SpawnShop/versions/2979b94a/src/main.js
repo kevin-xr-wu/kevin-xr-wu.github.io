@@ -1,0 +1,188 @@
+import { startLoop } from './loop.js';
+import { createInput, STILL } from './input.js';
+import { createRng } from './rng.js';
+import { createMeter, stressCount } from './perf.js';
+import { FLOORS, TRAINING } from './data/floors.js';
+import { RUN } from './data/run.js';
+import { PETS } from './data/pets.js';
+import { loadFloor } from './load-floors.js';
+import { createRun, stepRun, timeLeft } from './sim/run.js';
+import { choosePerk, describeOffer } from './sim/perks.js';
+import { goldEarned } from './sim/gold.js';
+import { fillRun } from './sim/stress.js';
+import { upgradesFrom } from './meta/nodes.js';
+import { knownFloors, rememberFloors } from './meta/known.js';
+import { bankRun } from './meta/save.js';
+import { createStore } from './storage.js';
+import { loadArt } from './render/art.js';
+import { createEffects } from './render/effects.js';
+import { createRenderer } from './render/renderer.js';
+import { layoutView } from './render/view.js';
+import { createHud } from './ui/hud.js';
+import { createMinimap } from './ui/minimap.js';
+import { createEndScreen } from './ui/end-screen.js';
+import { capital } from './ui/format.js';
+import { createNodeTree } from './ui/node-tree.js';
+import { createPerkScreen } from './ui/perk-screen.js';
+
+const END_SCREEN_AFTER = 0.7; // seconds, long enough to see what happened
+
+const canvas = document.querySelector('#game');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const [art, training, ...floors] = await Promise.all([loadArt(), loadFloor(TRAINING), ...FLOORS.map(loadFloor)]);
+
+const input = createInput(canvas);
+const renderer = createRenderer(canvas, art);
+const hud = createHud();
+const drawMinimap = createMinimap();
+const store = createStore();
+const nodeTree = createNodeTree({ store, onStart: () => newRun() });
+const endScreen = createEndScreen({ onAgain: () => newRun(), onNodes: () => nodeTree.show() });
+const perkScreen = createPerkScreen((index) => {
+  choosePerk(run, index);
+  if (run.offer) showPerks(); // more than one level at once
+});
+const meter = createMeter();
+
+let layout;
+let run;
+let effects;
+let stress = 0; // how many monsters to keep on the floor in the speed test
+let started = false; // nothing moves until you do
+let endWait;
+let warned; // about the last seconds on the clock
+let beaten; // which of your best results this run beat
+
+function resize() {
+  layout = layoutView(innerWidth, innerHeight, devicePixelRatio || 1);
+  renderer.resize(layout);
+}
+
+function newRun() {
+  const rng = createRng(Date.now());
+  const save = store.load();
+  run = stress ? createRun([training], rng) : createRun(floors, rng, upgradesFrom(save), knownFloors(save, floors));
+  if (stress) run.limit = Infinity;
+  warned = false;
+  perkScreen.hide();
+  effects = createEffects({ calm });
+  endWait = END_SCREEN_AFTER;
+  beaten = [];
+  if (run.offer) showPerks();
+}
+
+function step(dt) {
+  if (nodeTree.open) return;
+  const { direction } = input;
+  if (!started) {
+    if (direction === STILL && !stress) return;
+    started = true;
+    hud.setHint(false);
+  }
+  if (stress) fillRun(run, stress);
+  if (run.offer) return; // waiting for a pick
+  stepRun(run, direction, layout, dt);
+  effects.step(run.events, dt);
+  for (const event of run.events) show(event);
+  if (!warned && timeLeft(run) <= RUN.warning) {
+    warned = true;
+    hud.say(`${RUN.warning} seconds left`);
+  }
+  if (run.offer) showPerks();
+  if (run.over && endWait > 0) {
+    endWait -= dt;
+    if (endWait <= 0) endScreen.show(run, beaten);
+  }
+}
+
+const yours = (pet) => `your ${PETS[pet].name.toLowerCase()}`;
+
+function showPerks() {
+  const { pet, level, cards } = describeOffer(run);
+  if (pet) {
+    perkScreen.show(`${PETS[pet].name}, level ${level}`, `Pick one for ${yours(pet)}. It lasts as long as you have it.`, cards);
+    return;
+  }
+  // The ones before level 2 are from your nodes.
+  perkScreen.show(level > 1 ? `Level ${level}` : 'Before you go', 'Pick one. It lasts until the run ends.', cards);
+}
+
+// Right when the run ends, so closing the page can't lose anything.
+function keepRun() {
+  if (stress) return;
+  const { level, depth, kills } = run;
+  const banked = bankRun(store.load(), { gold: goldEarned(run).total, depth, level, kills });
+  store.keep(rememberFloors(banked.save, run));
+  beaten = banked.beaten;
+}
+
+function show({ type, kind, left }) {
+  if (type === 'over') keepRun();
+  if (type === 'hurt') hud.flashHurt();
+  if (type === 'revive') hud.say('Second wind', 'You get back up');
+  if (type === 'pet') hud.say(PETS[kind].name, left ? capital(`${yours(left)} waits here`) : 'Comes with you');
+  if (type === 'petGone') hud.say(capital(`${yours(kind)} is gone`), 'Find another one');
+  if (type === 'petRevive') hud.say('Loyal', capital(`${yours(kind)} gets back up`));
+  if (type === 'floor') {
+    hud.fadeIn();
+    const last = !run.ladder;
+    hud.say(run.floor.name, last ? 'The last floor. Hold out until time runs out' : `Floor ${run.depth + 1} of ${run.floors.length}`);
+  }
+}
+
+let rulesTime = 0;
+let drawingTime = 0;
+
+startLoop({
+  step(dt) {
+    const from = performance.now();
+    step(dt);
+    rulesTime += performance.now() - from;
+  },
+  draw(alpha, now) {
+    if (nodeTree.open) return; // it covers the whole game
+    const from = performance.now();
+    // When nothing moves, there is nothing to smooth.
+    renderer.draw(run, run.over || run.offer ? 1 : alpha, effects);
+    hud.update(run, input.stick);
+    drawMinimap(run);
+    drawingTime = performance.now() - from;
+    if (stress) showSpeed(now);
+    rulesTime = 0;
+  },
+});
+
+let nextReading = 0;
+
+function showSpeed(now) {
+  meter.add(now, rulesTime, drawingTime);
+  if (now < nextReading) return;
+  nextReading = now + 500;
+  const reading = meter.read();
+  if (!reading) return;
+  hud.setSpeed(
+    [
+      `${reading.fps.toFixed(0)} frames a second`,
+      `Slowest 1%: ${reading.slow.toFixed(0)} ms`,
+      `Rules ${reading.rules.toFixed(1)} ms, drawing ${reading.drawing.toFixed(1)} ms`,
+      `${run.monsters.length} monsters, ${run.projectiles.length} knives, ${run.pickups.length} pickups`,
+    ].join('\n'),
+  );
+}
+
+function startStress(count) {
+  stress = count;
+  meter.restart();
+  newRun();
+}
+
+// Some phones run a page inside another page at half speed until it's touched.
+canvas.addEventListener('pointerdown', () => meter.restart(), { once: true });
+document.querySelector('#speed-test').addEventListener('click', () => startStress(300));
+
+addEventListener('resize', resize);
+addEventListener('hashchange', () => startStress(stressCount(location)));
+resize();
+hud.setHint(true);
+startStress(stressCount(location));
+if (!stress && store.load().runs > 0) nodeTree.show();
