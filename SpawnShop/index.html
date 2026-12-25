@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="versions/256f05af/" />
+    <base href="versions/e5a6f811/" />
     <title>SpawnShop</title>
-    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. You search a forest, a desert and a mountain for the ladder down while a five-minute clock runs out, and your weapons go off by themselves. Each level up lets you pick one of three perks: new weapons such as lightning or a ring of fire, or better stats. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
+    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. You search a forest, a desert and a mountain for the ladder down while a clock runs out, and your weapons go off by themselves. Animals you find on the way join you as pets and fight beside you. Each level up lets you pick one of three perks: new weapons or better stats. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪜</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
@@ -23,6 +23,14 @@
       <span id="level"></span>
       <span id="kills"></span>
       <span class="gold"><i class="coin"></i><span id="gold"></span></span>
+      <div id="pet" class="pet" hidden>
+        <span id="pet-name"></span>
+        <div class="hp">
+          <div id="pet-hp-fill" class="hp-fill"></div>
+          <span id="pet-hp-text" class="hp-text"></span>
+        </div>
+        <div class="pet-xp"><div id="pet-xp-fill" class="xp-fill"></div></div>
+      </div>
       <pre id="speed" class="speed" hidden></pre>
     </div>
 
@@ -48,7 +56,7 @@
 
     <section id="perks" class="perks" role="dialog" aria-labelledby="perks-title" tabindex="-1" hidden>
       <h1 id="perks-title"></h1>
-      <p>Pick one. It lasts until the run ends.</p>
+      <p id="perks-text"></p>
       <div class="cards">
         <button type="button">
           <span class="perk-name"></span>
