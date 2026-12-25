@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="versions/86a86bf1/" />
+    <base href="versions/72c8fd4f/" />
     <title>SpawnShop</title>
     <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. You search a forest, a desert and a mountain for the ladder down while a clock runs out, and your knife is thrown by itself. Animals you find join you as pets, and a warrior, an archer and a mage can fight beside you. Each becomes one of two subclasses. At your own level ups you pick one of three perks for the knife or for exploring. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -39,8 +39,10 @@
     <div class="time">
       <span id="clock" class="clock"></span>
       <span id="floor"></span>
+      <span id="cheating" class="cheating"></span>
     </div>
     <canvas id="minimap" class="minimap"></canvas>
+    <button id="pause" class="pause" type="button" aria-label="Pause"><i></i></button>
 
     <div id="notice" class="notice" role="status">
       <strong id="notice-title"></strong>
@@ -54,11 +56,11 @@
       <span class="opens">Opens in your nodes: <b id="arrival-opens"></b></span>
     </div>
 
-    <div id="hint" class="hint" hidden>
+    <div id="hint-move" class="hint" hidden>
       <p>Find the ladder before time runs out</p>
-      <p><span class="with-keys">Move with WASD or the arrow keys</span><span class="with-touch">Drag anywhere to move</span></p>
-      <button id="speed-test" type="button">Speed test: 300 monsters</button>
+      <p><span class="with-keys">Move with WASD or the arrow keys</span><span class="with-touch">Drag anywhere to move</span>. Your knife throws itself</p>
     </div>
+    <p id="hint" class="hint" role="status" hidden></p>
     <div id="stick" class="stick" hidden><div id="thumb" class="thumb"></div></div>
 
     <div id="fade" class="fade"></div>
@@ -119,6 +121,7 @@
       <header>
         <h1 id="nodes-title">Nodes</h1>
         <span class="gold"><i class="coin"></i><span id="nodes-gold"></span></span>
+        <button id="nodes-settings" type="button">Settings</button>
       </header>
       <div id="tree" class="tree">
         <div id="tree-field" class="tree-field"><svg aria-hidden="true"></svg></div>
@@ -136,5 +139,46 @@
         <p id="no-save" class="why" hidden>This browser won't keep your progress after you close the page.</p>
       </footer>
     </section>
+
+    <dialog id="menu" class="menu">
+      <section data-page="pause">
+        <h1 id="pause-title">Paused</h1>
+        <div class="menu-buttons">
+          <button id="resume" class="main" type="button" data-first>Resume</button>
+          <button id="to-settings" type="button">Settings</button>
+          <button id="leave" type="button">End this run</button>
+        </div>
+      </section>
+      <section data-page="settings" hidden>
+        <h1 id="settings-title">Settings</h1>
+        <div class="tabs" role="tablist" aria-label="Settings">
+          <button id="tab-game" type="button" role="tab" aria-controls="panel-game" data-first>Game</button>
+          <button id="tab-dev" type="button" role="tab" aria-controls="panel-dev">Dev</button>
+        </div>
+        <div id="panel-game" class="menu-buttons" role="tabpanel" aria-labelledby="tab-game">
+          <button type="button" role="switch" data-setting="shake">Screen shake</button>
+          <button type="button" role="switch" data-setting="flash">Flashes when something is hit</button>
+          <button id="speed-test" type="button">Speed test: 300 monsters</button>
+          <button id="erase" type="button">Erase my progress</button>
+        </div>
+        <div id="panel-dev" class="dev" role="tabpanel" aria-labelledby="tab-dev" hidden>
+          <div id="cheats" class="menu-buttons"></div>
+          <div id="dev-run"></div>
+          <div id="dev-save"></div>
+        </div>
+        <div class="menu-end">
+          <p id="dev-said" role="status"></p>
+          <button id="settings-done" class="main" type="button">Done</button>
+        </div>
+      </section>
+      <section data-page="ask" hidden>
+        <h1 id="ask-title"></h1>
+        <p id="ask-text"></p>
+        <div class="menu-buttons">
+          <button id="ask-no" class="main" type="button" data-first></button>
+          <button id="ask-yes" type="button"></button>
+        </div>
+      </section>
+    </dialog>
   </body>
 </html>
