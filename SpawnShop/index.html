@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="versions/66189dcc/" />
+    <base href="versions/e5e9dfa9/" />
     <title>SpawnShop</title>
-    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. You search a forest, a desert and a mountain for the ladder down while a clock runs out, and your knife is thrown by itself. Animals you find join you as pets, and a warrior, an archer and a mage can fight beside you. Each becomes one of two subclasses. At your own level ups you pick one of three perks for the knife or for exploring. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
+    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. Five floors lie between the forest and the mountain at the bottom, and you choose the way: through a desert or a marsh, a hedge maze, lava or a frozen lake. You search each one for a ladder down while a clock runs out, and your knife is thrown by itself. Animals you find join you as pets, and a warrior, an archer and a mage can fight beside you. Each becomes one of two subclasses. At your own level ups you pick one of three perks for the knife or for exploring. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪜</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
@@ -50,17 +50,18 @@
     </div>
 
     <div id="arrival" class="arrival" role="status">
-      <p>Your first time here</p>
+      <p>Your first time here. <span id="arrival-level"></span></p>
       <strong id="arrival-name"></strong>
       <span id="arrival-about"></span>
       <span class="opens">Opens in your nodes: <b id="arrival-opens"></b></span>
     </div>
 
     <div id="hint-move" class="hint" hidden>
-      <p>Find the ladder before time runs out</p>
+      <p>Find a ladder down before time runs out</p>
       <p><span class="with-keys">Move with WASD or the arrow keys</span><span class="with-touch">Drag anywhere to move</span>. Your knife throws itself</p>
     </div>
     <p id="hint" class="hint" role="status" hidden></p>
+    <p id="sign" class="hint" hidden></p>
     <div id="stick" class="stick" hidden><div id="thumb" class="thumb"></div></div>
 
     <div id="fade" class="fade"></div>
@@ -107,7 +108,7 @@
           <dt class="total">Gold earned</dt><dd class="total gold"><i class="coin"></i><span id="end-gold"></span></dd>
         </dl>
         <div>
-          <div id="areas" class="areas"><svg aria-hidden="true"></svg></div>
+          <div id="areas" class="areas"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
           <p id="opened" class="opens" hidden>New in your nodes: <b id="opened-names"></b></p>
         </div>
       </div>
