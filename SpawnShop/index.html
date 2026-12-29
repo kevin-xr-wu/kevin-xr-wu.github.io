@@ -2,9 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <base href="versions/eeefb8d7/" />
+    <base href="versions/d5360051/" />
     <title>SpawnShop</title>
-    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. Five floors lie between the forest and the mountain at the bottom, and you choose the way: through a desert or a marsh, a hedge maze, lava or a frozen lake. You search each one for a ladder down while a clock runs out, and your knife is thrown by itself. Animals you find join you as pets, and a warrior, an archer and a mage can fight beside you. Each becomes one of two subclasses. At your own level ups you pick one of three perks for the knife or for exploring. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
+    <meta name="claude:search" content="A playable test build of an action roguelike in the style of Vampire Survivors. Five floors lie between the forest and the mountain at the bottom, and you choose the way: through a desert or a marsh, a hedge maze, lava or a frozen lake. The forest is five stages of clearings joined by paths, with a boss at the end, and two hidden floors have a guardian of their own. A clock runs out while you look for the way on, and your knife is thrown by itself. Animals you find join you as pets, and a warrior, an archer and a mage can fight beside you. Each becomes one of two subclasses. At your own level ups you pick one of three perks for the knife or for exploring. Drawn in serious 16-bit pixel art, played with WASD, the arrow keys or a thumb. Gold buys permanent upgrades in a node tree between runs." />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪜</text></svg>" />
     <link rel="stylesheet" href="styles.css" />
@@ -41,6 +41,10 @@
       <span id="floor"></span>
       <span id="cheating" class="cheating"></span>
     </div>
+    <div id="boss" class="boss" hidden>
+      <strong id="boss-name"></strong>
+      <div class="hp"><div id="boss-hp-fill" class="hp-fill"></div></div>
+    </div>
     <canvas id="minimap" class="minimap"></canvas>
     <button id="pause" class="pause" type="button" aria-label="Pause"><i></i></button>
 
@@ -57,7 +61,7 @@
     </div>
 
     <div id="hint-move" class="hint" hidden>
-      <p>Find a ladder down before time runs out</p>
+      <p>Follow the paths to the end of the forest before time runs out</p>
       <p><span class="with-keys">Move with WASD or the arrow keys</span><span class="with-touch">Drag anywhere to move</span>. Your knife throws itself</p>
     </div>
     <p id="hint" class="hint" role="status" hidden></p>
