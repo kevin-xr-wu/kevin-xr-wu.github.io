@@ -232,9 +232,9 @@
    },
    "floorY": 22,
    "gate": [
-    30,
+    26,
     122,
-    49,
+    53,
     159
    ],
    "note": "The king and the ballista stand on floorY. Swap the frame at 75, 50 and 25 percent wall health."
@@ -615,8 +615,8 @@
   },
   "sky": {
    "file": "backdrop.png",
-   "frameW": 480,
-   "frameH": 224,
+   "frameW": 640,
+   "frameH": 314,
    "anims": {
     "act1": {
      "row": 0,
@@ -643,8 +643,8 @@
      "fps": 0
     }
    },
-   "ground": 216,
-   "note": "act1 stages 1-5, act2 6-10, act3 11-15, act4 16-20. Draw at x 240, y 224."
+   "ground": 306,
+   "note": "act1 stages 1-5, act2 6-10, act3 11-15, act4 16-20. Draw at x 320 with its bottom 8 below the ground line. The top 90 rows are only sky and may be cut off."
   },
   "hatchery_yard": {
    "file": "hatchery_yard.png",
@@ -1959,6 +1959,510 @@
     "t": 4,
     "r": 4,
     "b": 4
+   }
+  },
+  "icon_monster_damage": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_crit": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_counter": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "fx_web": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    }
+   },
+   "note": "idle: a web bursts open on a target, centered at y 16. hold: loops over the feet of an enemy for as long as it is slowed or held, so draw it on the ground line in front of it."
+  },
+  "fx_claw": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "A pincer snaps shut to the right, flip for left. It closes on x 24, y 16, so draw it 8 left of the target and 16 below its middle."
+  },
+  "fx_shell": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A shield in front of a monster facing right, flip for left. Draw it on the ground line, 8 in front of the monster. hold is the still shield, for as long as the guard lasts."
+  },
+  "fx_burn": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 11
+    }
+   },
+   "note": "Loops at the feet of a burning enemy."
+  },
+  "fx_shock": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 6,
+     "fps": 18,
+     "loop": false
+    }
+   },
+   "note": "An electric shock on each enemy that is hit, centered at y 16. The bolt between two enemies can stay fx.zap."
+  },
+  "fx_crit": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 6,
+     "fps": 18,
+     "loop": false
+    }
+   },
+   "note": "A critical hit, in place of fx_hit. Centered at y 16."
+  },
+  "fireball": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "Flies right. For a shot to the left use fireball_left."
+  },
+  "fireball_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "web_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "Works in either direction."
+  },
+  "spark_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A jelly's electric ball, works in either direction."
+  },
+  "castle_gate": {
+   "file": "castle_gate.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "intact_0": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_1": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_2": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_3": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_4": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_0": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_1": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_2": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_3": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_4": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_0": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_1": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_2": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_3": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_4": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_0": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_1": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_2": {
+     "row": 3,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_3": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_4": {
+     "row": 3,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_opening": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "worn_opening": {
+     "row": 1,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "damaged_opening": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "ruined_opening": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "intact_closing": {
+     "row": 0,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "worn_closing": {
+     "row": 1,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "damaged_closing": {
+     "row": 2,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "ruined_closing": {
+     "row": 3,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The doorway in castle_wall, for each wall state: _0 is shut, _4 is open. Draw it at the same x and y as castle_wall, right after it. Then draw a monster that stands in the doorway, then castle_gate_front."
+  },
+  "castle_gate_front": {
+   "file": "castle_gate.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "intact": {
+     "row": 4,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "worn": {
+     "row": 4,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged": {
+     "row": 4,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined": {
+     "row": 4,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Only the stone arch, so that a monster steps out from behind it. Same x and y as castle_wall."
+  },
+  "range_marker": {
+   "file": "range_marker.png",
+   "frameW": 32,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "Stands where the ballista's range ends. The post is in the middle of the frame; draw it with its bottom 1 below the ground line."
+  },
+  "aim": {
+   "file": "aim.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    },
+    "out": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Centered on the target, so draw it 16 below the middle. idle pulses around an enemy in range, out is for one that is too far away."
+  },
+  "aim_big": {
+   "file": "aim_big.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    },
+    "out": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "The same for bosses: draw it 32 below the middle."
+  },
+  "icon_ballista_range": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_health": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_health_2": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
    }
   }
  },
