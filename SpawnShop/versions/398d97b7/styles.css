@@ -1,0 +1,1551 @@
+:root {
+  color-scheme: dark;
+  --ink: #1d1922;
+  --linen: #e8dab6;
+  --linen-dim: #c2ac86;
+  --red: #9c3d3c;
+  --red-light: #c56a50;
+  --gold: #d1a146;
+  --minimap: max(112px, min(30vw, 34vh, 204px));
+  --edge: 0 0 1px var(--ink), 0 1px 2px var(--ink), 0 0 3px var(--ink), 0 0 6px var(--ink); /* so text reads on snow too */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+  color: var(--linen);
+  font: 600 15px/1.4 system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#game {
+  position: fixed;
+  top: 0;
+  left: 0;
+  touch-action: none;
+}
+
+/* Over the canvas, but never in the way of a thumb. */
+.hud,
+.time,
+.boss,
+.minimap,
+.notice,
+.arrival,
+.hint,
+.hurt,
+.faint,
+.fade,
+.stick {
+  position: fixed;
+  pointer-events: none;
+}
+
+.hud {
+  top: calc(10px + env(safe-area-inset-top));
+  left: calc(12px + env(safe-area-inset-left));
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  text-shadow: var(--edge);
+}
+
+.hp {
+  position: relative;
+  width: min(180px, 33vw);
+  height: 24px;
+  border: 2px solid var(--ink);
+  background: #3f1a27;
+}
+
+.hp-fill {
+  height: 100%;
+  background: var(--red);
+  transform-origin: left;
+  transition: transform 0.15s;
+}
+
+.hp.low .hp-fill {
+  background: var(--red-light);
+}
+
+.hp-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+/* Your pet: a bar like yours, but smaller and green. */
+.pet {
+  width: min(140px, 28vw);
+  margin-top: 4px;
+  white-space: nowrap; /* a long name is wider than the bar */
+}
+
+.pet .hp {
+  width: 100%;
+  height: 20px;
+  background: #1f2a29;
+}
+
+.pet .hp-fill {
+  background: #48593a;
+}
+
+.pet .hp.low .hp-fill {
+  background: var(--red);
+}
+
+/* What your pet attacks with, under its bar. */
+.attacks {
+  display: block;
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.time {
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-shadow: var(--edge);
+  transform: translateX(-50%);
+}
+
+/* Two lines on a narrow phone, so it stays clear of the minimap. */
+#floor {
+  max-width: calc(100vw - 2 * (var(--minimap) + 24px));
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* The boss you're fighting, along the bottom. */
+.boss {
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: min(460px, 70vw);
+  text-shadow: var(--edge);
+  transform: translateX(-50%);
+}
+
+.boss .hp {
+  width: 100%;
+  height: 16px;
+}
+
+/* Your oxygen: a tank that empties as you breathe. */
+.oxygen {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(186px, calc(100vw - 2 * (var(--minimap) + 24px))); /* clear of the minimap on a narrow phone */
+}
+
+.tank {
+  width: 32px;
+  height: 32px;
+  background: url('assets/oxygen-tank.png') 0 0 / 32px;
+  image-rendering: pixelated;
+}
+
+.air {
+  position: relative;
+  flex: 1;
+  height: 26px;
+  border: 2px solid var(--ink);
+  background: #2c303d;
+}
+
+.air-fill {
+  height: 100%;
+  background: #4b6679;
+  transform-origin: left;
+}
+
+.air-left {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.oxygen.low .air {
+  animation: beat 1s infinite;
+}
+
+.oxygen.low .air-fill {
+  background: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oxygen.low .air {
+    animation: none;
+  }
+}
+
+/* What the hint is about. */
+.oxygen.pointed .air {
+  outline: 3px solid #f2dc8c;
+}
+
+@keyframes beat {
+  0% {
+    transform: scale(1.1);
+  }
+  30% {
+    transform: none;
+  }
+}
+
+.gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f2dc8c;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The first of the two coins in the picture. */
+.coin {
+  width: 16px;
+  height: 16px;
+  background: url('assets/coins.png');
+  image-rendering: pixelated;
+}
+
+.panel header .coin {
+  width: 32px;
+  height: 32px;
+  margin: -6px -2px -6px 0;
+  background-size: 64px 32px;
+}
+
+/* Big enough to read on a phone, small enough to leave the fight in view. */
+.minimap {
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  width: var(--minimap);
+  height: var(--minimap);
+  border: 2px solid var(--ink);
+  background: rgb(29 25 34 / 0.85);
+}
+
+/* Under the minimap, where no thumb rests. */
+.pause {
+  position: fixed;
+  top: calc(18px + var(--minimap) + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  background: rgb(29 25 34 / 0.85);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pause i {
+  width: 14px;
+  height: 16px;
+  border-inline: 5px solid var(--linen);
+}
+
+.pause:hover {
+  background: #343d5c;
+}
+
+.menu button:focus-visible,
+.panel button:focus-visible,
+.end button:focus-visible,
+.pause:focus-visible {
+  outline: 3px solid var(--linen);
+  outline-offset: 3px;
+}
+
+/* Which switches of the dev tab are on. */
+.cheating {
+  max-width: 34vw;
+  padding: 1px 6px;
+  background: rgb(29 25 34 / 0.85);
+  color: #f2dc8c;
+  font-size: 12px;
+  text-align: center;
+}
+
+.cheating:empty {
+  display: none;
+}
+
+/* Pause and settings. */
+.menu {
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100% - 24px);
+  padding: 20px;
+  overflow-y: auto;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  color: var(--linen);
+  text-align: center;
+}
+
+.menu::backdrop {
+  background: rgb(29 25 34 / 0.7);
+}
+
+.menu h1 {
+  margin: 0 0 16px;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.menu p {
+  margin: 0 0 18px;
+  font-weight: 500;
+}
+
+.menu-buttons {
+  display: grid;
+  gap: 10px;
+}
+
+.menu button,
+.panel button,
+.end button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  color: var(--linen);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* They change colour by themselves. */
+.menu button,
+.panel button,
+.end button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu button:hover,
+.panel button:hover,
+.end button:hover {
+  background: #343d5c;
+}
+
+.menu .main,
+.panel .main,
+.end .main {
+  min-height: 52px;
+  border-color: var(--red);
+  background: var(--red);
+  font-size: 18px;
+}
+
+.menu .main:hover,
+.panel .main:hover,
+.end .main:hover {
+  background: #ab4846;
+}
+
+.menu [role='switch'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.menu [role='switch']::after {
+  color: var(--linen-dim);
+  content: 'Off';
+}
+
+.menu [role='switch'][aria-checked='true']::after {
+  color: #f2dc8c;
+  content: 'On';
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 14px;
+}
+
+.menu [role='tab'] {
+  border-width: 0 0 3px;
+  border-color: #343d5c;
+  color: var(--linen-dim);
+}
+
+.menu [role='tab'][aria-selected='true'] {
+  border-color: var(--gold);
+  color: var(--linen);
+}
+
+.dev h2 {
+  margin: 16px 0 6px;
+  color: var(--linen-dim);
+  font-size: 14px;
+  font-weight: inherit;
+  text-align: left;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips button {
+  padding: 0 12px;
+}
+
+/* Always in reach, however long the page is. */
+.menu-end {
+  position: sticky;
+  bottom: -20px;
+  margin: 10px -20px -20px;
+  padding: 10px 20px 20px;
+  background: var(--ink);
+}
+
+.menu-end p {
+  margin: 0 0 8px;
+  color: #f2dc8c;
+}
+
+.menu-end p:empty {
+  display: none;
+}
+
+.menu-end .main {
+  width: 100%;
+}
+
+.notice {
+  top: 24%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  background: rgb(29 25 34 / 0.85);
+  opacity: 0;
+  text-align: center;
+  text-wrap: balance;
+  transform: translateX(-50%);
+}
+
+.notice strong {
+  font-size: 24px;
+  line-height: 1.25;
+}
+
+.notice span:empty {
+  display: none;
+}
+
+.fade {
+  inset: 0;
+  background: var(--ink);
+  opacity: 0;
+}
+
+/* Your first time in an area: a band across the whole screen, above the dark it comes out of. */
+.arrival {
+  z-index: 1;
+  top: 16%;
+  right: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 16px 20px;
+  border-block: 2px solid var(--gold);
+  background: rgb(29 25 34 / 0.85);
+  opacity: 0;
+  text-align: center;
+}
+
+.arrival p {
+  margin: 0;
+  color: var(--linen-dim);
+}
+
+.arrival strong {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+/* On a phone on its side, it leaves you in view. */
+@media (max-height: 480px) {
+  .arrival {
+    top: 8px;
+    gap: 3px;
+    padding: 8px 16px 10px;
+  }
+
+  .arrival p {
+    display: none;
+  }
+
+  .arrival strong {
+    font-size: 32px;
+  }
+}
+
+.speed {
+  margin: 0;
+  padding: 8px 10px;
+  background: rgb(29 25 34 / 0.85);
+  font: 500 13px/1.5 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.hint {
+  bottom: calc(15% + env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+#hint-move {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+p.hint,
+.hint p {
+  margin: 0;
+  padding: 8px 14px;
+  background: rgb(29 25 34 / 0.85);
+}
+
+.hurt {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(farthest-side, transparent 45%, rgb(156 61 60 / 0.75));
+}
+
+.stick,
+.thumb {
+  border-radius: 50%;
+}
+
+.stick {
+  top: calc(-1 * var(--radius));
+  left: calc(-1 * var(--radius));
+  width: calc(2 * var(--radius));
+  height: calc(2 * var(--radius));
+  border: 2px solid rgb(232 218 182 / 0.35);
+  background: rgb(29 25 34 / 0.25);
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px;
+  background: rgb(232 218 182 / 0.5);
+}
+
+.end {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: safe center;
+  justify-items: center;
+  gap: 16px;
+  padding: 24px;
+  overflow-y: auto;
+  background: rgb(29 25 34 / 0.85);
+  text-align: center;
+}
+
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 48px;
+  width: 100%;
+}
+
+.results > * {
+  width: min(340px, 100%);
+}
+
+.end h1,
+.end dl,
+.end dd {
+  margin: 0;
+}
+
+.end h1 {
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.end dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 24px;
+  text-align: left;
+}
+
+.end dt {
+  color: var(--linen-dim);
+}
+
+.end dd {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The areas you know, and how they connect. */
+.areas {
+  position: relative;
+  height: 245px;
+}
+
+.areas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.areas polyline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: #51618a;
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+}
+
+.areas polyline.taken {
+  stroke: var(--linen);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+
+.areas span {
+  position: absolute;
+  width: 100px;
+  margin: -16px 0 0 -50px;
+  padding: 5px 0;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.areas .unknown {
+  border: 2px dashed #51618a;
+  background: #22243a;
+  color: #a5afc6;
+}
+
+.areas .visited {
+  background: #343d5c;
+}
+
+.areas .fresh {
+  border-color: #f2dc8c;
+  color: #f2dc8c;
+}
+
+.areas .fresh::after {
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  padding: 0 5px;
+  background: #f2dc8c;
+  color: var(--ink);
+  content: 'New';
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.results p {
+  margin: 8px 0 0;
+}
+
+/* What you brought home, and what you lost of it. */
+.haul {
+  display: grid;
+  gap: 2px;
+  max-height: 40vh;
+  margin: 0 0 14px;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  text-align: left;
+}
+
+.haul li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto 72px;
+  align-items: center;
+  gap: 8px;
+}
+
+.haul:not(:has(s)) li {
+  grid-template-columns: 32px 1fr auto;
+}
+
+.haul b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.haul s {
+  color: var(--red-light);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+/* On a phone on its side, all of it fits without scrolling. */
+@media (max-height: 480px) and (min-width: 600px) {
+  .end {
+    gap: 6px;
+    padding: 10px 24px;
+  }
+
+  .end h1 {
+    font-size: 26px;
+  }
+
+  .end p {
+    margin: 0;
+  }
+
+  .end dl {
+    gap: 0 24px;
+    font-size: 14px;
+  }
+
+  .end .main {
+    min-height: 44px;
+  }
+
+  .results {
+    flex-wrap: nowrap;
+    gap: 40px;
+  }
+
+  .areas {
+    height: 200px;
+  }
+
+  .haul {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+    max-height: 120px;
+    margin-bottom: 6px;
+  }
+
+  .haul li,
+  .haul:not(:has(s)) li {
+    grid-template-columns: 24px 1fr auto;
+    font-size: 14px;
+  }
+
+  .haul .resource {
+    --size: 24px;
+  }
+
+  .haul s {
+    grid-column: 2 / -1;
+    margin-top: -6px;
+    font-size: 12px;
+  }
+}
+
+/* A resource, from the sheet of all of them. */
+.resource {
+  --size: 32px;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  background: url('assets/resources.png') calc(var(--icon) * -1 * var(--size)) 0 / auto var(--size);
+  image-rendering: pixelated;
+}
+
+/* What you've gathered on this trip, under your HP. */
+.bag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  max-width: min(200px, 36vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.bag li {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.bag .resource {
+  --size: 16px;
+}
+
+/* In town nothing runs out and nobody attacks you. */
+.in-town :is(.hud .hp, #kills, #oxygen, .minimap) {
+  display: none;
+}
+
+.in-town .pause {
+  top: calc(12px + env(safe-area-inset-top));
+}
+
+body:not(.in-town) .hud .gold {
+  display: none;
+}
+
+.hud .gold {
+  font-size: 20px;
+}
+
+/* The last breaths: it goes dark from the edges in. */
+.faint {
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(farthest-corner, rgb(29 25 34 / 0.25) 10%, rgb(29 25 34 / 0.95) 75%);
+}
+
+/* What is behind a door in town. */
+.panel {
+  width: min(620px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: 2px solid var(--linen-dim);
+  background: var(--ink);
+  color: var(--linen);
+}
+
+.panel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.panel::backdrop {
+  background: rgb(29 25 34 / 0.6);
+}
+
+.panel header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 16px 12px 20px;
+  border-bottom: 2px solid #343d5c;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.panel header .gold {
+  margin-left: auto;
+  font-size: 22px;
+}
+
+.panel .close {
+  width: 44px;
+  padding: 0;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.panel-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  overflow-y: auto;
+}
+
+.panel p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.panel button:disabled {
+  border-style: dashed;
+  background: none;
+  color: #a5afc6;
+  cursor: default;
+}
+
+/* The blacksmith: you and your numbers on the left, the piece you look at on the right. */
+.smith {
+  width: min(780px, calc(100% - 24px));
+}
+
+.smith .panel-body {
+  grid-template-columns: 282px minmax(0, 1fr);
+  gap: 12px 24px;
+  padding-bottom: 0;
+}
+
+.slots,
+.pieces {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  grid-column: 1 / -1;
+}
+
+.slots {
+  border-bottom: 2px solid #343d5c;
+}
+
+.pieces {
+  gap: 8px;
+}
+
+.panel :is(.slots, .pieces) button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 6px 2px 8px;
+}
+
+.panel .slots button {
+  margin-bottom: -2px;
+  border-width: 0 0 3px;
+  border-color: #343d5c;
+  color: var(--linen-dim);
+  font-size: 14px;
+}
+
+.panel .slots button:focus-visible {
+  outline-offset: -4px;
+}
+
+.panel .slots button[aria-pressed='true'] {
+  border-color: var(--gold);
+  color: var(--linen);
+}
+
+.panel .pieces button {
+  border-color: #343d5c;
+}
+
+.panel .pieces button[aria-pressed='true'] {
+  border-color: var(--gold);
+}
+
+.pieces .worn {
+  background: #343d5c;
+}
+
+.gear-icon {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+}
+
+.slots .gear-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.pips {
+  display: flex;
+  gap: 3px;
+}
+
+.pips i {
+  width: 7px;
+  height: 7px;
+  background: #343d5c;
+}
+
+.worn .pips i,
+[aria-pressed='true'] .pips i {
+  background: var(--ink);
+}
+
+.pips .on,
+.worn .pips .on,
+[aria-pressed='true'] .pips .on {
+  background: var(--gold);
+}
+
+.spark {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 9px;
+  height: 9px;
+  background: #63c4c2;
+  rotate: 45deg;
+}
+
+.fitting {
+  display: contents;
+}
+
+.fitting canvas {
+  width: 100%;
+  max-width: 282px;
+  background: #4b5531;
+  image-rendering: pixelated;
+}
+
+.numbers {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-column: 1 / -1;
+  order: 1;
+  margin: 0;
+  color: var(--linen-dim);
+  font-size: 14px;
+}
+
+.numbers dd {
+  margin: 0;
+  color: var(--linen);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.numbers .better {
+  color: #63c4c2;
+}
+
+.numbers .better::before {
+  content: '▲ ';
+}
+
+.numbers .worse {
+  color: var(--red-light);
+}
+
+.numbers .worse::before {
+  content: '▼ ';
+}
+
+.piece h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.piece p {
+  color: var(--linen-dim);
+}
+
+.levels {
+  display: grid;
+  gap: 3px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: level;
+  color: #a5afc6;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.levels li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  counter-increment: level;
+}
+
+.levels li::before {
+  content: counter(level);
+  font-weight: 700;
+}
+
+.levels .have {
+  color: var(--linen);
+}
+
+.levels .have::before {
+  color: var(--gold);
+}
+
+.levels .next {
+  color: #63c4c2;
+}
+
+/* Always in reach, however much there is above it. */
+.deal {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  order: 2;
+  gap: 8px 20px;
+  align-items: center;
+  margin: 0 -20px;
+  padding: 12px 20px 14px;
+  border-top: 2px solid #343d5c;
+  background: var(--ink);
+}
+
+.cost {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cost li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  column-gap: 8px;
+  line-height: 1.15;
+}
+
+.cost :is(.resource, .coin) {
+  grid-row: span 2;
+}
+
+.cost .coin {
+  width: 32px;
+  height: 32px;
+  background-size: 64px 32px;
+}
+
+.cost b {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cost small {
+  color: var(--linen-dim);
+  font-size: 12px;
+}
+
+.cost .short b {
+  color: var(--red-light);
+}
+
+.deal-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.deal-buttons button {
+  flex: 1;
+  min-width: 128px;
+}
+
+.deal .main {
+  min-height: 44px;
+}
+
+/* What you just did, for a moment in the place of what the piece is for. */
+.piece [role='status'] {
+  color: #63c4c2;
+}
+
+.piece [role='status']:empty,
+.piece [role='status']:not(:empty) + p {
+  display: none;
+}
+
+/* One under the other on a phone, with the price and the buttons always in reach. */
+@media (max-width: 700px) {
+  .smith .panel-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 8px 14px 0;
+  }
+
+  .slots .gear-icon {
+    display: none;
+  }
+
+  .panel .slots button {
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .pieces {
+    gap: 5px;
+  }
+
+  .pieces .gear-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .smith h1 {
+    font-size: 21px;
+    white-space: nowrap;
+  }
+
+  .fitting {
+    display: grid;
+    grid-template-columns: 188px 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .numbers {
+    grid-template-rows: none;
+    grid-template-columns: 1fr auto;
+    grid-auto-flow: row;
+    grid-column: auto;
+  }
+
+  .numbers dd {
+    font-size: inherit;
+    text-align: right;
+  }
+
+  .deal {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -14px;
+    padding: 10px 14px 14px;
+  }
+
+  .cost {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* And on one held sideways. */
+@media (max-height: 520px) and (min-width: 701px) {
+  .smith .panel-body {
+    grid-template-columns: 188px minmax(0, 1fr);
+    gap: 8px 20px;
+    padding-block: 4px 0;
+  }
+
+  .smith header {
+    padding-block: 4px;
+  }
+
+  .slots .gear-icon {
+    display: none;
+  }
+
+  .pieces .gear-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .deal {
+    padding-block: 6px 8px;
+  }
+
+  .cost {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    justify-content: start;
+    gap: 4px 12px;
+  }
+
+  .cost b {
+    white-space: nowrap;
+  }
+
+  .cost li {
+    grid-template-columns: 24px 1fr;
+    column-gap: 4px;
+  }
+
+  .cost .resource {
+    --size: 24px;
+  }
+
+  .cost .coin {
+    width: 24px;
+    background-size: 48px 24px;
+  }
+
+  .cost small {
+    font-size: 11px;
+  }
+
+  .deal-buttons button {
+    min-width: 104px;
+    padding: 0 8px;
+    white-space: nowrap;
+  }
+}
+
+/* How much oxygen you take down. */
+.oxygen-shop {
+  width: min(420px, calc(100% - 24px));
+  text-align: center;
+}
+
+.oxygen-shop h1 {
+  flex: 1;
+  text-align: left;
+}
+
+.floors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 8px;
+}
+
+.panel .floors button {
+  display: grid;
+  align-content: center;
+  min-height: 52px;
+  padding: 4px;
+  border-color: #343d5c;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.floors small {
+  color: var(--linen-dim);
+}
+
+.panel .floors button[aria-pressed='true'] {
+  border-color: #f2dc8c;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: 56px 1fr 56px;
+  align-items: center;
+}
+
+.panel .pick button {
+  min-height: 56px;
+  padding: 0;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.pick .amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pick .tank {
+  width: 48px;
+  height: 48px;
+  background-size: 48px;
+}
+
+.oxygen-shop input {
+  width: 100%;
+  height: 32px;
+  margin: -4px 0;
+  accent-color: #7593a6;
+}
+
+.oxygen-shop .next {
+  color: var(--linen-dim);
+  font-size: 14px;
+}
+
+.oxygen-shop .main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* On a phone held sideways, the button goes beside the rest. */
+@media (max-height: 460px) and (min-width: 600px) {
+  .oxygen-shop {
+    width: 600px;
+  }
+
+  .oxygen-shop .panel-body {
+    grid-template-columns: 1fr 190px;
+    gap: 10px 24px;
+  }
+
+  .oxygen-shop .panel-body > * {
+    grid-column: 1;
+  }
+
+  .oxygen-shop .panel-body > .main {
+    grid-area: 1 / 2 / span 5;
+    align-self: center;
+  }
+}
+
+/* What was said last, the till, and the button that puts out the lot. */
+.shop .counter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop .counter p {
+  flex: 1 1 200px;
+}
+
+.shop .counter button {
+  flex: 0 1 auto;
+}
+
+.wares {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* How many are for sale, and under it what to expect. The price is beside both. */
+.wares li {
+  display: grid;
+  grid-template-columns: 32px 124px minmax(0, 1fr) 92px auto;
+  align-items: center;
+  gap: 0 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #343d5c;
+}
+
+.wares .resource,
+.ware-price {
+  grid-row: 1 / span 2;
+}
+
+.wares small {
+  grid-area: 2 / 2 / auto / span 3;
+  color: var(--linen-dim);
+  font-size: 13px;
+}
+
+.ware-name {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.wares li:not(.out) .ware-count {
+  color: var(--linen-dim);
+}
+
+.wares input {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: #d1a146;
+}
+
+.ware-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ware-price {
+  display: grid;
+  grid-column: 5;
+  grid-template-columns: 44px minmax(56px, auto) 44px;
+  align-items: center;
+  justify-items: center;
+}
+
+.panel .ware-price button {
+  width: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* On a phone the slider goes under the name and the price. */
+@media (max-width: 599px) {
+  .wares li {
+    grid-template-columns: 32px minmax(0, 1fr) 42px 92px;
+    gap: 2px 10px;
+  }
+
+  .wares .resource {
+    grid-row: 1;
+  }
+
+  .ware-name {
+    grid-area: 1 / 2;
+  }
+
+  .ware-price {
+    grid-area: 1 / 3 / auto / span 2;
+  }
+
+  .wares input {
+    grid-area: 2 / 1 / auto / span 3;
+  }
+
+  .ware-count {
+    grid-area: 2 / 4;
+  }
+
+  .wares small {
+    grid-area: 3 / 1 / auto / span 4;
+  }
+}
+
+/* Words that depend on how you play: with keys, or with a finger. */
+.with-touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .with-keys {
+    display: none;
+  }
+
+  .with-touch {
+    display: inline;
+  }
+}
