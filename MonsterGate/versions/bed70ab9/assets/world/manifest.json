@@ -1960,6 +1960,201 @@
     "r": 4,
     "b": 4
    }
+  },
+  "icon_monster_damage": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_crit": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_counter": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "fx_web": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    }
+   },
+   "note": "idle: a web bursts open on a target, centered at y 16. hold: loops over the feet of an enemy for as long as it is slowed or held, so draw it on the ground line in front of it."
+  },
+  "fx_claw": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "A pincer snaps shut to the right, flip for left. It closes on x 24, y 16, so draw it 8 left of the target and 16 below its middle."
+  },
+  "fx_shell": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A shield in front of a monster facing right, flip for left. Draw it on the ground line, 8 in front of the monster. hold is the still shield, for as long as the guard lasts."
+  },
+  "fx_burn": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 11
+    }
+   },
+   "note": "Loops at the feet of a burning enemy."
+  },
+  "fx_shock": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 6,
+     "fps": 18,
+     "loop": false
+    }
+   },
+   "note": "An electric shock on each enemy that is hit, centered at y 16. The bolt between two enemies can stay fx.zap."
+  },
+  "fx_crit": {
+   "file": "fx_monsters.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 6,
+     "fps": 18,
+     "loop": false
+    }
+   },
+   "note": "A critical hit, in place of fx_hit. Centered at y 16."
+  },
+  "fireball": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "Flies right. For a shot to the left use fireball_left."
+  },
+  "fireball_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "web_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "Works in either direction."
+  },
+  "spark_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A jelly's electric ball, works in either direction."
   }
  },
  "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."
