@@ -232,9 +232,9 @@
    },
    "floorY": 22,
    "gate": [
-    30,
+    26,
     122,
-    49,
+    53,
     159
    ],
    "note": "The king and the ballista stand on floorY. Swap the frame at 75, 50 and 25 percent wall health."
@@ -615,8 +615,8 @@
   },
   "sky": {
    "file": "backdrop.png",
-   "frameW": 480,
-   "frameH": 224,
+   "frameW": 640,
+   "frameH": 314,
    "anims": {
     "act1": {
      "row": 0,
@@ -643,8 +643,8 @@
      "fps": 0
     }
    },
-   "ground": 216,
-   "note": "act1 stages 1-5, act2 6-10, act3 11-15, act4 16-20. Draw at x 240, y 224."
+   "ground": 306,
+   "note": "act1 stages 1-5, act2 6-10, act3 11-15, act4 16-20. Draw at x 320 with its bottom 8 below the ground line. The top 90 rows are only sky and may be cut off."
   },
   "hatchery_yard": {
    "file": "hatchery_yard.png",
@@ -2155,6 +2155,828 @@
     }
    },
    "note": "A jelly's electric ball, works in either direction."
+  },
+  "castle_gate": {
+   "file": "castle_gate.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "intact_0": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_1": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_2": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_3": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_4": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_0": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_1": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_2": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_3": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "worn_4": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_0": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_1": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_2": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_3": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged_4": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_0": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_1": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_2": {
+     "row": 3,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_3": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined_4": {
+     "row": 3,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "intact_opening": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "worn_opening": {
+     "row": 1,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "damaged_opening": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "ruined_opening": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "intact_closing": {
+     "row": 0,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "worn_closing": {
+     "row": 1,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "damaged_closing": {
+     "row": 2,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "ruined_closing": {
+     "row": 3,
+     "from": 4,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The doorway in castle_wall, for each wall state: _0 is shut, _4 is open. Draw it at the same x and y as castle_wall, right after it. Then draw a monster that stands in the doorway, then castle_gate_front."
+  },
+  "castle_gate_front": {
+   "file": "castle_gate.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "intact": {
+     "row": 4,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "worn": {
+     "row": 4,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged": {
+     "row": 4,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined": {
+     "row": 4,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Only the stone arch, so that a monster steps out from behind it. Same x and y as castle_wall."
+  },
+  "range_marker": {
+   "file": "range_marker.png",
+   "frameW": 32,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "Stands where the ballista's range ends. The post is in the middle of the frame; draw it with its bottom 1 below the ground line."
+  },
+  "aim": {
+   "file": "aim.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    },
+    "out": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Centered on the target, so draw it 16 below the middle. idle pulses around an enemy in range, out is for one that is too far away."
+  },
+  "aim_big": {
+   "file": "aim_big.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    },
+    "out": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "The same for bosses: draw it 32 below the middle."
+  },
+  "icon_ballista_range": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_health": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_health_2": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "fx_split": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "A big slime squashes and pops into two halves that land 19 left and right of the middle. Draw it at the slime's feet, and show the two phase 2 slimes there from its third frame on."
+  },
+  "fx_wave": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 14,
+     "loop": false
+    },
+    "roll": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "Tidal shove: a wave on the ground line that rolls to the right, flip for left. idle rises, travels about 40 pixels inside the frame and breaks. roll stays in the middle and loops, for a wave that the game moves itself."
+  },
+  "fx_cocoon": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "wrap": {
+     "row": 6,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "idle": {
+     "row": 6,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 6,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 7,
+     "from": 0,
+     "count": 4,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A silk wrap over a 32x32 enemy. Draw it over the enemy at the same x and y: wrap once, hold for as long as it lasts, then break once."
+  },
+  "fx_cocoon_big": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "wrap": {
+     "row": 8,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 8,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 8,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 9,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "The same for 64x64 bosses."
+  },
+  "fx_cocoon_final": {
+   "file": "fx_cocoon_final.png",
+   "frameW": 96,
+   "frameH": 96,
+   "anims": {
+    "wrap": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 0,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 0,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "The same for the 96x96 final boss."
+  },
+  "fx_regrow": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 8,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "A sprout bursts up and blooms at the feet of a friend that nearly fell. Draw it on the ground line, behind the friend."
+  },
+  "fx_overload": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 16
+    }
+   },
+   "note": "Sparks around the charged ballista, loops. Centered at y 32: draw it over the ballista at the pivot's x, 32 below the pivot."
+  },
+  "fx_meteor": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 9,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A meteor strikes the ground line, about 60 wide. Play it when the meteor sprite lands."
+  },
+  "meteor": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A burning rock that falls to the lower right at 45 degrees. The rock is at x 27, y 27."
+  },
+  "meteor_left": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "The same, falling to the lower left. The rock is at x 12, y 27."
+  },
+  "dragon_fireball": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A bigger fireball for the drake. Flies right, centered at y 20."
+  },
+  "dragon_fireball_left": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "fx_breath": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 10,
+     "fps": 14,
+     "loop": false
+    },
+    "hold": {
+     "row": 0,
+     "from": 3,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "The drake's fire breath, a jet about 90 long to the right, flip for left. It starts at x 4, y 32: draw it 44 in front of the mouth and 32 below it. hold loops the full jet for a longer breath."
+  },
+  "fx_dragonfire": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 7,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "The blast where a dragon fireball hits, about 52 wide. Centered at y 34."
+  },
+  "fx_inferno": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 8,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 2,
+     "from": 2,
+     "count": 4,
+     "fps": 10
+    }
+   },
+   "note": "A pillar of fire on the ground line, 50 tall. hold loops it."
+  },
+  "spore_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 4,
+     "fps": 10
+    }
+   },
+   "note": "A healing spore from a mushroom to a friend, works in either direction."
+  },
+  "venom_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A spider's venom, flies right. For a shot to the left use venom_shot_left."
+  },
+  "venom_shot_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "mark_flies": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, to sit over a monster in battle: the drawn part is the bottom 9 rows of the frame, so put its bottom right above the head."
+  },
+  "mark_hits_air": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, to sit over a monster in battle: the drawn part is the bottom 11 rows of the frame, so put its bottom right above the head."
+  },
+  "mark_bulwark": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 6,
+     "fps": 6
+    },
+    "still": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A small shield over each protected friend. Put its bottom right above the head."
+  },
+  "icon_flies": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_hits_air": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_melee": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_ranged": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_kills": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_dps": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_common": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_uncommon": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_rare": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_legendary": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
   }
  },
  "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."
