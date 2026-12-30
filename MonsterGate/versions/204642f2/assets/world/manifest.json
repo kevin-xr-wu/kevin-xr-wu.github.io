@@ -1,0 +1,1966 @@
+{
+ "sprites": {
+  "ground": {
+   "file": "ground.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "field_top_0": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "field_top_1": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "field_top_2": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "field_top_3": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "field_left": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "field_right": {
+     "row": 0,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "fill_0": {
+     "row": 0,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "fill_1": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_top_0": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_top_1": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_top_2": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_top_3": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_left": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_right": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_fill_0": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "yard_fill_1": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "brick_0": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "brick_1": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "brick_cracked": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "brick_dark_0": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "brick_dark_1": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "ledge": {
+     "row": 2,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "planks": {
+     "row": 2,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "grate": {
+     "row": 2,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "tuft_0": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "tuft_1": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "flowers_0": {
+     "row": 3,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "flowers_1": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "stone_small": {
+     "row": 3,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "stone_big": {
+     "row": 3,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "tuft_2": {
+     "row": 3,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "bones": {
+     "row": 3,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "16x16 tiles. *_top tiles join each other in any order; the last row are props that stand on the ground line."
+  },
+  "castle_wall": {
+   "file": "castle_wall.png",
+   "frameW": 80,
+   "frameH": 160,
+   "anims": {
+    "intact": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "worn": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "damaged": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "ruined": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "floorY": 22,
+   "gate": [
+    30,
+    122,
+    49,
+    159
+   ],
+   "note": "The king and the ballista stand on floorY. Swap the frame at 75, 50 and 25 percent wall health."
+  },
+  "portal": {
+   "file": "portal.png",
+   "frameW": 64,
+   "frameH": 88,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 10
+    },
+    "boss": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "closed": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "opening": [
+    17,
+    21,
+    46,
+    82
+   ],
+   "note": "boss is the red version for boss waves."
+  },
+  "ballista": {
+   "file": "ballista.png",
+   "frameW": 56,
+   "frameH": 56,
+   "anims": {
+    "idle_0": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_1": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_2": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_3": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_4": {
+     "row": 4,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_5": {
+     "row": 5,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_6": {
+     "row": 6,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_7": {
+     "row": 7,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "idle_8": {
+     "row": 8,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_0": {
+     "row": 0,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_1": {
+     "row": 1,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_2": {
+     "row": 2,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_3": {
+     "row": 3,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_4": {
+     "row": 4,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_5": {
+     "row": 5,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_6": {
+     "row": 6,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_7": {
+     "row": 7,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "fire_8": {
+     "row": 8,
+     "from": 1,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "pivot": [
+    28,
+    28
+   ],
+   "angles": [
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "note": "Row i aims at angles[i] degrees, positive is down. idle is loaded; fire snaps, then winds back. Draw over ballista_base with both pivots on the same point."
+  },
+  "ballista_base": {
+   "file": "ballista_base.png",
+   "frameW": 48,
+   "frameH": 28,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "pivot": [
+    24,
+    5
+   ]
+  },
+  "bolt": {
+   "file": "bolt.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "wood_0": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_1": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_2": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_3": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_4": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_5": {
+     "row": 0,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_6": {
+     "row": 0,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_7": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "wood_8": {
+     "row": 0,
+     "from": 8,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_0": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_1": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_2": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_3": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_4": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_5": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_6": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_7": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "frost_8": {
+     "row": 1,
+     "from": 8,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_0": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_1": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_2": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_3": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_4": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_5": {
+     "row": 2,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_6": {
+     "row": 2,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_7": {
+     "row": 2,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "fire_8": {
+     "row": 2,
+     "from": 8,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "pivot": [
+    16,
+    16
+   ],
+   "angles": [
+    -45,
+    -30,
+    -15,
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+   ],
+   "note": "Same angles as the ballista. frost and fire are for ballista power upgrades."
+  },
+  "sky": {
+   "file": "backdrop.png",
+   "frameW": 480,
+   "frameH": 224,
+   "anims": {
+    "act1": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "act2": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "act3": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "act4": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "ground": 216,
+   "note": "act1 stages 1-5, act2 6-10, act3 11-15, act4 16-20. Draw at x 240, y 224."
+  },
+  "hatchery_yard": {
+   "file": "hatchery_yard.png",
+   "frameW": 112,
+   "frameH": 180,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "floors": [
+    88,
+    133,
+    180
+   ],
+   "note": "Draw at x 56 on the ground line, before the castle wall. Its shelves then sit 92 and 47 above the ground (y 124 and 169 when the ground is 216)."
+  },
+  "hatchery": {
+   "file": "hatchery.png",
+   "frameW": 160,
+   "frameH": 112,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A free-standing barn, for a title or menu screen."
+  },
+  "nest": {
+   "file": "nest.png",
+   "frameW": 40,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "straw": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "ember": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "crystal": {
+     "row": 4,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "straw_back": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "straw_front": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "ember_back": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "ember_front": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "crystal_back": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "crystal_front": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "For an egg that sits inside, draw *_back, the egg with its bottom 5 above the nest's bottom, then *_front. straw, ember and crystal can follow nest_quality."
+  },
+  "incubator": {
+   "file": "incubator.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    }
+   },
+   "seat": [
+    16,
+    17
+   ],
+   "note": "Draw the egg over it with its bottom at seat (15 above the bottom)."
+  },
+  "egg_shrine": {
+   "file": "egg_shrine.png",
+   "frameW": 48,
+   "frameH": 72,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "make": {
+     "row": 0,
+     "from": 8,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "Optional: a second egg source, or decoration."
+  },
+  "dummy": {
+   "file": "dummy.png",
+   "frameW": 32,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "hit": {
+     "row": 0,
+     "from": 1,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "Training dummy for the drill yard."
+  },
+  "fence": {
+   "file": "props.png",
+   "frameW": 32,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 9,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Repeats every 32 pixels."
+  },
+  "props": {
+   "file": "props.png",
+   "frameW": 32,
+   "frameH": 48,
+   "anims": {
+    "lantern": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 8
+    },
+    "campfire": {
+     "row": 0,
+     "from": 4,
+     "count": 4,
+     "fps": 8
+    },
+    "egg_sign": {
+     "row": 0,
+     "from": 8,
+     "count": 1,
+     "fps": 0
+    },
+    "fence": {
+     "row": 0,
+     "from": 9,
+     "count": 1,
+     "fps": 0
+    },
+    "barrel": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "crate": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "skull_totem": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "banner": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "bush": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "berry_bush": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "pine": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "hay_bale": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "rocks": {
+     "row": 1,
+     "from": 8,
+     "count": 1,
+     "fps": 0
+    },
+    "dead_shrub": {
+     "row": 1,
+     "from": 9,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "tree": {
+   "file": "tree.png",
+   "frameW": 96,
+   "frameH": 128,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "gnarled_a": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "gnarled_b": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "oak": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "shard": {
+   "file": "pickups.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    }
+   }
+  },
+  "shard_gold": {
+   "file": "pickups.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    }
+   },
+   "note": "A cluster for boss drops."
+  },
+  "egg_drop": {
+   "file": "pickups.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    }
+   },
+   "note": "An egg lying on the field, any species."
+  },
+  "twinkle": {
+   "file": "pickups.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 4,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   }
+  },
+  "fx_hit": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 20,
+     "loop": false
+    }
+   },
+   "note": "Centered at y 16, so draw it 16 below the point of impact."
+  },
+  "fx_dust": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "Stands on the ground line."
+  },
+  "fx_poof": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "Centered at y 16, so draw it 16 below the point of impact."
+  },
+  "fx_hatch": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "Centered at y 16, so draw it 16 below the point of impact."
+  },
+  "fx_levelup": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "Stands on the ground line."
+  },
+  "fx_fire": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "Centered at y 16, so draw it 16 below the point of impact."
+  },
+  "fx_frost": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 5,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "Centered at y 16, so draw it 16 below the point of impact."
+  },
+  "fx_stun": {
+   "file": "fx_sheet.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 0,
+     "count": 2,
+     "fps": 6
+    }
+   },
+   "note": "Stars over a stunned head: draw at the monster's feet."
+  },
+  "swoosh": {
+   "file": "swoosh.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "slash": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 24,
+     "loop": false
+    },
+    "heavy": {
+     "row": 1,
+     "from": 0,
+     "count": 5,
+     "fps": 20,
+     "loop": false
+    }
+   },
+   "note": "Sweeps to the right; flip for left. The arc is centered, so draw it 24 below the attacker's middle. heavy is for bosses."
+  },
+  "icon_ballista_damage": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_ballista_reload": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_ballista_pierce": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_wall_hp": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_shard_gain": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_nest_speed": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_nest_quality": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_egg_luck": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_hatch_speed": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_incubator_slots": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_train_speed": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_pen_slots": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_tap_power": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monster_power": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_squad_slots": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_skill_speed": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_boss": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_boss_final": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_flag": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_flag_done": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_lock": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_egg": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_shard": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_heart": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_sword": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_time": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_up": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_check": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_close": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_sound": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_mute": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_settings": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_pause": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_fast": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_target": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_crown": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_star": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_star_empty": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_monsters": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_hatchery": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "ui_panel": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 6,
+    "t": 6,
+    "r": 6,
+    "b": 6
+   }
+  },
+  "ui_panel_wood": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 7,
+    "t": 7,
+    "r": 7,
+    "b": 7
+   }
+  },
+  "ui_inset": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 3,
+    "t": 3,
+    "r": 3,
+    "b": 3
+   }
+  },
+  "ui_panel_gold": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 6,
+    "t": 6,
+    "r": 6,
+    "b": 6
+   }
+  },
+  "ui_button_primary": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "hover": {
+     "row": 0,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    },
+    "pressed": {
+     "row": 0,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "disabled": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 5,
+    "r": 4,
+    "b": 4
+   }
+  },
+  "ui_button_plain": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    },
+    "hover": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "pressed": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "disabled": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 5,
+    "r": 4,
+    "b": 4
+   }
+  },
+  "ui_button_danger": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "hover": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "pressed": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "disabled": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 5,
+    "r": 4,
+    "b": 4
+   }
+  },
+  "ui_tab": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "on": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    },
+    "off": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 6,
+    "r": 4,
+    "b": 4
+   }
+  },
+  "ui_node": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "locked": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "available": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "owned": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "maxed": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "selected": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Upgrade tree nodes. Put a 16x16 icon 4 above the bottom. selected is drawn over any of the others."
+  },
+  "ui_slot": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 4,
+    "r": 4,
+    "b": 4
+   }
+  },
+  "ui_slot_empty": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Fixed size, not sliced."
+  },
+  "ui_tooltip": {
+   "file": "ui.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 4,
+    "t": 4,
+    "r": 4,
+    "b": 4
+   }
+  }
+ },
+ "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."
+}
