@@ -3841,6 +3841,874 @@
      "fps": 12
     }
    }
+  },
+  "fx_hedge": {
+   "file": "fx_hedge.png",
+   "frameW": 40,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 5
+    },
+    "worn": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 13,
+     "loop": false
+    }
+   },
+   "note": "A thorny hedge on the ground line, about 26 wide and 25 tall, at the hedge's x. Anims: idle opens it once, hold loops, break closes it once. worn is a second loop for when it has lost about half its health."
+  },
+  "fx_puddle": {
+   "file": "fx_pools.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 7
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "A flat toxic puddle, about 60 wide, dark plum with a glowing green rim so that it stands out from the grass. Draw it before the monsters, 9 below the ground line. Anims: idle opens it once, hold loops, break closes it once. "
+  },
+  "fx_lava": {
+   "file": "fx_pools.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 7
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "A lava pool, about 46 wide. Draw it before the monsters, 9 below the ground line. Anims: idle opens it once, hold loops, break closes it once. "
+  },
+  "fx_lava_burst": {
+   "file": "fx_lava_burst.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 11,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The eruption, once, on top of fx_lava: same x, 3 below the ground line. Its own pool covers the start and end of fx_lava."
+  },
+  "fx_coil": {
+   "file": "fx_coil.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 13,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 7
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The sea serpent wound around a 32x32 enemy. Draw it over the enemy, at its x and y. Anims: idle opens it once, hold loops, break closes it once. "
+  },
+  "fx_coil_big": {
+   "file": "fx_coil_big.png",
+   "frameW": 80,
+   "frameH": 80,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 13,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 7
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The same for the 64x64 bosses."
+  },
+  "fx_coil_final": {
+   "file": "fx_coil_final.png",
+   "frameW": 112,
+   "frameH": 112,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 13,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 7
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The same for the 96x96 final boss."
+  },
+  "fx_rebirth": {
+   "file": "fx_rebirth.png",
+   "frameW": 96,
+   "frameH": 96,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 15,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "Embers gather, a bird of fire spreads its wings and fades, once, about 76 wide. Its middle is at y 50, so draw it 46 below the middle of the phoenix's body, about 15 below the ground line. Show the phoenix again from the fifth frame (0.3 seconds) on."
+  },
+  "fx_scent": {
+   "file": "fx_scent.png",
+   "frameW": 80,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "A rosy cloud with hearts, about 70 wide, see-through (the palette has no pink). Draw it behind the mantrap, 2 below the ground line. Anims: idle opens it once, hold loops, break closes it once. "
+  },
+  "fx_reap": {
+   "file": "fx_reap.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 7,
+     "fps": 18,
+     "loop": false
+    }
+   },
+   "note": "A pale scythe slash to the right, once, flip for left. Its middle is at y 32, so draw it 32 below the middle of the enemy."
+  },
+  "fx_ghost": {
+   "file": "fx_ghost.png",
+   "frameW": 48,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 11,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "A puff on the ground line and a little ghost that rises out of it and fades, once, where an enemy fell."
+  },
+  "fx_soaked": {
+   "file": "fx_soaked.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 10
+    }
+   },
+   "note": "Drops that run off a soaked enemy. Loop it over the enemy at its x and y, like fx_burn. For a boss draw three side by side."
+  },
+  "fx_warm": {
+   "file": "fx_warm.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 7
+    }
+   },
+   "note": "Embers that rise, for Warm Glow. Loop it over an incubator at the incubator's x and y, or in the pen."
+  },
+  "mark_lured": {
+   "file": "marks2.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    },
+    "still": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A heart over each enemy that the mantrap's scent pulls in. Put its bottom right above the head."
+  },
+  "mark_weak": {
+   "file": "marks2.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    },
+    "still": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A broken sword over an enemy that hits softer (Croak). Put its bottom right above the head."
+  },
+  "mark_howl": {
+   "file": "marks2.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    },
+    "still": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A burning sword over a friend that hits harder (Pack Howl). Put its bottom right above the head."
+  },
+  "mark_warm": {
+   "file": "marks2.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 6
+    },
+    "still": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A small sun, a spare mark for Warm Glow. Put its bottom right above the head."
+  },
+  "thorn_shot": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "A thorn, flies right, for the thornling."
+  },
+  "thorn_shot_left": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   }
+  },
+  "water_jet": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A jet of water, flies right, for the sea serpent."
+  },
+  "water_jet_left": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "fire_feather": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "A burning feather, flies right, for the phoenix."
+  },
+  "fire_feather_left": {
+   "file": "shots2.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   }
+  },
+  "fx_tide": {
+   "file": "fx_tide.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "High Tide, shallow water along the whole track. Anims: idle opens it once, hold loops, break closes it once. 64 wide and it joins itself, so draw one every 64, all at the same time in the animation, 9 below the ground line. Draw it before the monsters and before the puddles on the ground."
+  },
+  "fx_tide_front": {
+   "file": "fx_tide.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "High Tide, shallow water along the whole track. Anims: idle opens it once, hold loops, break closes it once. 64 wide and it joins itself, so draw one every 64, all at the same time in the animation, 9 below the ground line. See-through ripples over the feet: draw it after the monsters, at the same places as fx_tide."
+  },
+  "fx_tide_left": {
+   "file": "fx_tide_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round left end of fx_tide, 32 wide. If the first full piece is centered at x, this one goes at x - 48."
+  },
+  "fx_tide_right": {
+   "file": "fx_tide_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round right end of fx_tide, 32 wide, only where the water should stop on the screen. If the last full piece is centered at x, this one goes at x + 48."
+  },
+  "fx_tide_front_left": {
+   "file": "fx_tide_front_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round left end of fx_tide_front, 32 wide. If the first full piece is centered at x, this one goes at x - 48."
+  },
+  "fx_tide_front_right": {
+   "file": "fx_tide_front_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round right end of fx_tide_front, 32 wide, only where the water should stop on the screen. If the last full piece is centered at x, this one goes at x + 48."
+  },
+  "ui_chip_dull": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_dull": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher."
+  },
+  "ui_chip_bronze": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_bronze": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "ui_chip_silver": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_silver": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "ui_chip_gold": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_gold": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "fx_firewall": {
+   "file": "fx_firewall.png",
+   "frameW": 112,
+   "frameH": 80,
+   "anims": {
+    "rise": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "roll": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "crash": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "A wall of dragon fire on the track, about 108 wide and 70 tall, runs right, flip for left. Same anims as fx_tsunami: rise once at the gate, roll while the game moves it, crash once at the end. Draw it 2 below the ground line. Its front is 50 right of the middle, so it hits an enemy when x + 50 reaches them."
+  },
+  "fx_dragon_shadow": {
+   "file": "fx_dragon_shadow.png",
+   "frameW": 128,
+   "frameH": 80,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 10
+    }
+   },
+   "note": "A big dark dragon that flies right, for the sky above fx_firewall. Draw it about 90 above the ground line, a little behind the fire."
+  },
+  "mark_frenzy": {
+   "file": "marks3.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 7
+    },
+    "still": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Three red claw marks over each beast in a Pack Frenzy. Put its bottom right above the head."
   }
  },
  "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."
