@@ -4292,6 +4292,473 @@
      "fps": 12
     }
    }
+  },
+  "fx_tide": {
+   "file": "fx_tide.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "High Tide, shallow water along the whole track. Anims: idle opens it once, hold loops, break closes it once. 64 wide and it joins itself, so draw one every 64, all at the same time in the animation, 9 below the ground line. Draw it before the monsters and before the puddles on the ground."
+  },
+  "fx_tide_front": {
+   "file": "fx_tide.png",
+   "frameW": 64,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "High Tide, shallow water along the whole track. Anims: idle opens it once, hold loops, break closes it once. 64 wide and it joins itself, so draw one every 64, all at the same time in the animation, 9 below the ground line. See-through ripples over the feet: draw it after the monsters, at the same places as fx_tide."
+  },
+  "fx_tide_left": {
+   "file": "fx_tide_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round left end of fx_tide, 32 wide. If the first full piece is centered at x, this one goes at x - 48."
+  },
+  "fx_tide_right": {
+   "file": "fx_tide_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round right end of fx_tide, 32 wide, only where the water should stop on the screen. If the last full piece is centered at x, this one goes at x + 48."
+  },
+  "fx_tide_front_left": {
+   "file": "fx_tide_front_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round left end of fx_tide_front, 32 wide. If the first full piece is centered at x, this one goes at x - 48."
+  },
+  "fx_tide_front_right": {
+   "file": "fx_tide_front_ends.png",
+   "frameW": 32,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 4,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "break": {
+     "row": 5,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "The round right end of fx_tide_front, 32 wide, only where the water should stop on the screen. If the last full piece is centered at x, this one goes at x + 48."
+  },
+  "ui_chip_dull": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_dull": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher."
+  },
+  "ui_chip_bronze": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_bronze": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "ui_chip_silver": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_silver": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "ui_chip_gold": {
+   "file": "ui_chips.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 8,
+    "t": 8,
+    "r": 8,
+    "b": 8
+   },
+   "note": "A frame for a team bonus, 16 tall, any width from 20. idle has a dark back. over is the same frame with an open middle, for a colored back behind it. Keep the text and the type mark 5 away from the left and right edges."
+  },
+  "ui_medal_gold": {
+   "file": "ui_medals.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "shine": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A medal behind an icon_type_ picture. Draw the medal first, then the icon at the same x and 4 higher. shine once lets a light run over it, for a level just reached."
+  },
+  "fx_firewall": {
+   "file": "fx_firewall.png",
+   "frameW": 112,
+   "frameH": 80,
+   "anims": {
+    "rise": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "roll": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "crash": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "A wall of dragon fire on the track, about 108 wide and 70 tall, runs right, flip for left. Same anims as fx_tsunami: rise once at the gate, roll while the game moves it, crash once at the end. Draw it 2 below the ground line. Its front is 50 right of the middle, so it hits an enemy when x + 50 reaches them."
+  },
+  "fx_dragon_shadow": {
+   "file": "fx_dragon_shadow.png",
+   "frameW": 128,
+   "frameH": 80,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 10
+    }
+   },
+   "note": "A big dark dragon that flies right, for the sky above fx_firewall. Draw it about 90 above the ground line, a little behind the fire."
+  },
+  "mark_frenzy": {
+   "file": "marks3.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 7
+    },
+    "still": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Three red claw marks over each beast in a Pack Frenzy. Put its bottom right above the head."
+  },
+  "mark_lucky": {
+   "file": "marks4.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 6
+    },
+    "still": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A four-leaf clover on a lucky egg, 9x10, at the bottom center of the frame. Put it on the lower right of the egg: 4 to the right of the egg's x and 3 below its foot. Draw the clovers after all the eggs, because wide eggs cover their neighbors. A light runs over it now and then."
+  },
+  "fx_level": {
+   "file": "fx_level.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "A level gained in the fight, once: a thin ring of light around the feet and streaks to the left and right. Draw it behind the monster, 1 below its feet. It is smaller than fx_levelup, which is for a new tier."
+  },
+  "fx_level_arrow": {
+   "file": "fx_level.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "Goes with fx_level, at the same time: a gold arrow that pops up over the head and fades, once. Put its bottom right above the head, or above the marks if there are any. It reaches 21 above that, so put a text higher than 21."
   }
  },
  "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."

@@ -8329,6 +8329,286 @@
      "loop": false
     }
    }
+  },
+  "basilisk_1": {
+   "file": "basilisk_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "basilisk_2": {
+   "file": "basilisk_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "basilisk_3": {
+   "file": "basilisk_3.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "basilisk_1_enemy": {
+   "file": "basilisk_1_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "basilisk_2_enemy": {
+   "file": "basilisk_2_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "basilisk_3_enemy": {
+   "file": "basilisk_3_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "egg_basilisk": {
+   "file": "egg_basilisk.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
   }
  }
 }
