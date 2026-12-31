@@ -2464,6 +2464,1383 @@
      "fps": 0
     }
    }
+  },
+  "fx_split": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 6,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "A big slime squashes and pops into two halves that land 19 left and right of the middle. Draw it at the slime's feet, and show the two phase 2 slimes there from its third frame on."
+  },
+  "fx_wave": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 14,
+     "loop": false
+    },
+    "roll": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "Tidal shove: a wave on the ground line that rolls to the right, flip for left. idle rises, travels about 40 pixels inside the frame and breaks. roll stays in the middle and loops, for a wave that the game moves itself."
+  },
+  "fx_cocoon": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "wrap": {
+     "row": 6,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    },
+    "idle": {
+     "row": 6,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 6,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 7,
+     "from": 0,
+     "count": 4,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A silk wrap over a 32x32 enemy. Draw it over the enemy at the same x and y: wrap once, hold for as long as it lasts, then break once."
+  },
+  "fx_cocoon_big": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "wrap": {
+     "row": 8,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 8,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 8,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 9,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "The same for 64x64 bosses."
+  },
+  "fx_cocoon_final": {
+   "file": "fx_cocoon_final.png",
+   "frameW": 96,
+   "frameH": 96,
+   "anims": {
+    "wrap": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 0,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "hold": {
+     "row": 0,
+     "from": 5,
+     "count": 4,
+     "fps": 5
+    },
+    "break": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "The same for the 96x96 final boss."
+  },
+  "fx_regrow": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 8,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "A sprout bursts up and blooms at the feet of a friend that nearly fell. Draw it on the ground line, behind the friend."
+  },
+  "fx_overload": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 16
+    }
+   },
+   "note": "Sparks around the charged ballista, loops. Centered at y 32: draw it over the ballista at the pivot's x, 32 below the pivot."
+  },
+  "fx_meteor": {
+   "file": "fx_abilities.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 9,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "A meteor strikes the ground line, about 60 wide. Play it when the meteor sprite lands."
+  },
+  "meteor": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A burning rock that falls to the lower right at 45 degrees. The rock is at x 27, y 27."
+  },
+  "meteor_left": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "The same, falling to the lower left. The rock is at x 12, y 27."
+  },
+  "dragon_fireball": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A bigger fireball for the drake. Flies right, centered at y 20."
+  },
+  "dragon_fireball_left": {
+   "file": "shots_big.png",
+   "frameW": 40,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "fx_breath": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 10,
+     "fps": 14,
+     "loop": false
+    },
+    "hold": {
+     "row": 0,
+     "from": 3,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "The drake's fire breath, a jet about 90 long to the right, flip for left. It starts at x 4, y 32: draw it 44 in front of the mouth and 32 below it. hold loops the full jet for a longer breath."
+  },
+  "fx_dragonfire": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 7,
+     "fps": 16,
+     "loop": false
+    }
+   },
+   "note": "The blast where a dragon fireball hits, about 52 wide. Centered at y 34."
+  },
+  "fx_inferno": {
+   "file": "fx_dragon.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 8,
+     "fps": 12,
+     "loop": false
+    },
+    "hold": {
+     "row": 2,
+     "from": 2,
+     "count": 4,
+     "fps": 10
+    }
+   },
+   "note": "A pillar of fire on the ground line, 50 tall. hold loops it."
+  },
+  "spore_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 4,
+     "fps": 10
+    }
+   },
+   "note": "A healing spore from a mushroom to a friend, works in either direction."
+  },
+  "venom_shot": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   },
+   "note": "A spider's venom, flies right. For a shot to the left use venom_shot_left."
+  },
+  "venom_shot_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 4,
+     "fps": 14
+    }
+   }
+  },
+  "mark_flies": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, to sit over a monster in battle: the drawn part is the bottom 9 rows of the frame, so put its bottom right above the head."
+  },
+  "mark_hits_air": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, to sit over a monster in battle: the drawn part is the bottom 11 rows of the frame, so put its bottom right above the head."
+  },
+  "mark_bulwark": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 6,
+     "fps": 6
+    },
+    "still": {
+     "row": 0,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A small shield over each protected friend. Put its bottom right above the head."
+  },
+  "icon_flies": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_hits_air": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 5,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_melee": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_ranged": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_kills": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_dps": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_common": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_uncommon": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_rare": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_legendary": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 6,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_slime": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_beast": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_plant": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_sea": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_elemental": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_demon": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_type_dragon": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "icon_mythic": {
+   "file": "icons.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   }
+  },
+  "mark_type_slime": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_beast": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_plant": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_sea": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_elemental": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_demon": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 5,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_type_dragon": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 6,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_common": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 7,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_uncommon": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_rare": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_legendary": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "mark_mythic": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "Tiny, at most 9x9, at the bottom center of the frame: put its bottom right above the head. Two side by side need 10 between their centers."
+  },
+  "ui_frame_common": {
+   "file": "ui_frames.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 9,
+    "t": 9,
+    "r": 9,
+    "b": 9
+   },
+   "note": "A portrait frame, at least 20x20. idle has a dark back and replaces ui_slot. Then draw the monster, then over (the same frame with an open middle), so that the corners stay on top. The straight sides are 3 wide or less."
+  },
+  "egg_frame_common": {
+   "file": "egg_frames.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 6,
+     "fps": 1
+    }
+   },
+   "note": "A glow behind an egg. Draw it first, at the egg's x and y, then the egg."
+  },
+  "ui_frame_uncommon": {
+   "file": "ui_frames.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 9,
+    "t": 9,
+    "r": 9,
+    "b": 9
+   },
+   "note": "A portrait frame, at least 20x20. idle has a dark back and replaces ui_slot. Then draw the monster, then over (the same frame with an open middle), so that the corners stay on top. The straight sides are 3 wide or less."
+  },
+  "egg_frame_uncommon": {
+   "file": "egg_frames.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "A glow behind an egg. Draw it first, at the egg's x and y, then the egg."
+  },
+  "ui_frame_rare": {
+   "file": "ui_frames.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 9,
+    "t": 9,
+    "r": 9,
+    "b": 9
+   },
+   "note": "A portrait frame, at least 20x20. idle has a dark back and replaces ui_slot. Then draw the monster, then over (the same frame with an open middle), so that the corners stay on top. The straight sides are 3 wide or less."
+  },
+  "egg_frame_rare": {
+   "file": "egg_frames.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "A glow behind an egg. Draw it first, at the egg's x and y, then the egg."
+  },
+  "ui_frame_legendary": {
+   "file": "ui_frames.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 3,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 9,
+    "t": 9,
+    "r": 9,
+    "b": 9
+   },
+   "note": "A portrait frame, at least 20x20. idle has a dark back and replaces ui_slot. Then draw the monster, then over (the same frame with an open middle), so that the corners stay on top. The straight sides are 3 wide or less."
+  },
+  "egg_frame_legendary": {
+   "file": "egg_frames.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "A glow behind an egg. Draw it first, at the egg's x and y, then the egg."
+  },
+  "ui_frame_mythic": {
+   "file": "ui_frames.png",
+   "frameW": 24,
+   "frameH": 24,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    },
+    "over": {
+     "row": 1,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "slice": {
+    "l": 9,
+    "t": 9,
+    "r": 9,
+    "b": 9
+   },
+   "note": "A portrait frame, at least 20x20. idle has a dark back and replaces ui_slot. Then draw the monster, then over (the same frame with an open middle), so that the corners stay on top. The straight sides are 3 wide or less."
+  },
+  "egg_frame_mythic": {
+   "file": "egg_frames.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 8
+    }
+   },
+   "note": "A glow behind an egg. Draw it first, at the egg's x and y, then the egg."
+  },
+  "fx_hatch_rare": {
+   "file": "fx_hatch_rare.png",
+   "frameW": 96,
+   "frameH": 96,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 12,
+     "fps": 13,
+     "loop": false
+    },
+    "legendary": {
+     "row": 0,
+     "from": 0,
+     "count": 12,
+     "fps": 13,
+     "loop": false
+    },
+    "mythic": {
+     "row": 1,
+     "from": 0,
+     "count": 12,
+     "fps": 13,
+     "loop": false
+    }
+   },
+   "note": "In place of fx_hatch, on the ground line. The light covers the egg in frames 2 to 5, so show the monster from the sixth frame (0.4 seconds) on."
+  },
+  "fx_frozen": {
+   "file": "fx_frozen.png",
+   "frameW": 64,
+   "frameH": 64,
+   "anims": {
+    "wrap": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 16,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "Ice that holds a 32x32 enemy, see-through in the middle. Same anims and placing as fx_cocoon: over the enemy at its x and y, wrap once, hold as long as it lasts, then break once. Stop the enemy's own animation while it holds."
+  },
+  "fx_frozen_big": {
+   "file": "fx_frozen_big.png",
+   "frameW": 80,
+   "frameH": 80,
+   "anims": {
+    "wrap": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 16,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The same for the 64x64 bosses."
+  },
+  "fx_frozen_final": {
+   "file": "fx_frozen_final.png",
+   "frameW": 112,
+   "frameH": 112,
+   "anims": {
+    "wrap": {
+     "row": 0,
+     "from": 0,
+     "count": 5,
+     "fps": 16,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 6
+    },
+    "break": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 14,
+     "loop": false
+    }
+   },
+   "note": "The same for the 96x96 final boss."
+  },
+  "fx_tsunami": {
+   "file": "fx_tsunami.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "rise": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 12
+    },
+    "roll": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 12
+    },
+    "crash": {
+     "row": 2,
+     "from": 0,
+     "count": 5,
+     "fps": 11,
+     "loop": false
+    }
+   },
+   "note": "A wall of water on the ground line, 57 tall and 92 wide, faces right, flip for left. rise once at the kraken, roll while the game moves it, crash once at the end. The front of the wave is 40 right of the middle, so it hits an enemy when x + 40 reaches them."
+  },
+  "fx_whirlpool": {
+   "file": "fx_whirlpool.png",
+   "frameW": 96,
+   "frameH": 32,
+   "anims": {
+    "open": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 12,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 12
+    },
+    "close": {
+     "row": 2,
+     "from": 0,
+     "count": 3,
+     "fps": 12,
+     "loop": false
+    }
+   },
+   "note": "A flat swirl, 84 wide. Draw it before the monsters, 7 below the ground line: open once, hold, close once."
+  },
+  "fx_shatter": {
+   "file": "fx_shatter.png",
+   "frameW": 96,
+   "frameH": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 9,
+     "fps": 15,
+     "loop": false
+    }
+   },
+   "note": "Ice bursts out of the ground line, about 74 wide at its widest. Play it as fx_frozen breaks."
+  },
+  "fx_spore_cloud": {
+   "file": "fx_spore_cloud.png",
+   "frameW": 96,
+   "frameH": 48,
+   "anims": {
+    "open": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    },
+    "idle": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "hold": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 8
+    },
+    "close": {
+     "row": 2,
+     "from": 0,
+     "count": 4,
+     "fps": 10,
+     "loop": false
+    }
+   },
+   "note": "A poison cloud, about 80 wide, see-through. Draw it over the monsters, 3 below the ground line: open once, hold, close once."
+  },
+  "fx_quake": {
+   "file": "fx_quake.png",
+   "frameW": 48,
+   "frameH": 40,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 8,
+     "fps": 13,
+     "loop": false
+    },
+    "idle2": {
+     "row": 1,
+     "from": 0,
+     "count": 8,
+     "fps": 13,
+     "loop": false
+    }
+   },
+   "note": "Slabs, stones and dust on the ground line, once. Repeat it every 40 over the reach, take turns with idle and idle2, and start each one about 0.07 seconds after the last so that it runs outward."
+  },
+  "mark_poison": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 2,
+     "from": 4,
+     "count": 4,
+     "fps": 6
+    },
+    "still": {
+     "row": 2,
+     "from": 4,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A tiny green skull over a poisoned enemy. Put its bottom right above the head."
+  },
+  "mark_blood_moon": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 0,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A red drop over each friend that Blood Moon heals. Put its bottom right above the head."
+  },
+  "mark_fortress": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 1,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A stone tower over each friend that Living Fortress covers. Put its bottom right above the head."
+  },
+  "mark_soul": {
+   "file": "marks.png",
+   "frameW": 16,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 3,
+     "from": 2,
+     "count": 4,
+     "fps": 8
+    },
+    "still": {
+     "row": 3,
+     "from": 2,
+     "count": 1,
+     "fps": 0
+    }
+   },
+   "note": "A blue soul flame for Soul Harvest (the palette has no purple). Put its bottom right above the head."
+  },
+  "ice_spit": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 7,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "The frost slime's shot, flies right."
+  },
+  "ice_spit_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 8,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   }
+  },
+  "dark_bolt": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 9,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   },
+   "note": "The archdemon's dark fire, flies right."
+  },
+  "dark_bolt_left": {
+   "file": "shots.png",
+   "frameW": 24,
+   "frameH": 16,
+   "anims": {
+    "idle": {
+     "row": 10,
+     "from": 0,
+     "count": 4,
+     "fps": 12
+    }
+   }
   }
  },
  "notes": "All frames are anchored at the bottom center. Extra keys on a sprite (pivot, floorY, slice...) are in frame pixels from the top left. Art made in Pixelwright, project MonsterGate World."

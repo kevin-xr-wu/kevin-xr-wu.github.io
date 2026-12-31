@@ -3716,6 +3716,1385 @@
      "loop": false
     }
    }
+  },
+  "kingslime_1": {
+   "file": "kingslime_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "kingslime_2": {
+   "file": "kingslime_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "kingslime_3": {
+   "file": "kingslime_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "egg_kingslime": {
+   "file": "egg_kingslime.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_frostslime": {
+   "file": "egg_frostslime.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_elderdragon": {
+   "file": "egg_elderdragon.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_archdemon": {
+   "file": "egg_archdemon.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_direbat": {
+   "file": "egg_direbat.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_kraken": {
+   "file": "egg_kraken.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_titan": {
+   "file": "egg_titan.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "egg_ancientcap": {
+   "file": "egg_ancientcap.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 2,
+     "fps": 2.5,
+     "loop": true
+    },
+    "wobble": {
+     "row": 1,
+     "from": 0,
+     "count": 4,
+     "fps": 11,
+     "loop": true
+    },
+    "hatch": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 8,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_1": {
+   "file": "frostslime_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_2": {
+   "file": "frostslime_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_3": {
+   "file": "frostslime_3.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_1_enemy": {
+   "file": "frostslime_1_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_2_enemy": {
+   "file": "frostslime_2_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "frostslime_3_enemy": {
+   "file": "frostslime_3_enemy.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "elderdragon_1": {
+   "file": "elderdragon_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "elderdragon_2": {
+   "file": "elderdragon_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "elderdragon_3": {
+   "file": "elderdragon_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "archdemon_1": {
+   "file": "archdemon_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    },
+    "skill": {
+     "row": 5,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    }
+   }
+  },
+  "archdemon_2": {
+   "file": "archdemon_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    },
+    "skill": {
+     "row": 5,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    }
+   }
+  },
+  "archdemon_3": {
+   "file": "archdemon_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    },
+    "skill": {
+     "row": 5,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    }
+   }
+  },
+  "direbat_1": {
+   "file": "direbat_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "direbat_2": {
+   "file": "direbat_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "direbat_3": {
+   "file": "direbat_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "kraken_1": {
+   "file": "kraken_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "kraken_2": {
+   "file": "kraken_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "kraken_3": {
+   "file": "kraken_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "titan_1": {
+   "file": "titan_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "titan_2": {
+   "file": "titan_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "titan_3": {
+   "file": "titan_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "ancientcap_1": {
+   "file": "ancientcap_1.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "ancientcap_2": {
+   "file": "ancientcap_2.png",
+   "frameW": 32,
+   "frameH": 32,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
+  },
+  "ancientcap_3": {
+   "file": "ancientcap_3.png",
+   "frameW": 48,
+   "frameH": 48,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "from": 0,
+     "count": 4,
+     "fps": 6,
+     "loop": true
+    },
+    "walk": {
+     "row": 1,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": true
+    },
+    "attack": {
+     "row": 2,
+     "from": 0,
+     "count": 6,
+     "fps": 11,
+     "loop": false
+    },
+    "hurt": {
+     "row": 3,
+     "from": 0,
+     "count": 2,
+     "fps": 10,
+     "loop": false
+    },
+    "death": {
+     "row": 4,
+     "from": 0,
+     "count": 6,
+     "fps": 10,
+     "loop": false
+    }
+   }
   }
  }
 }
